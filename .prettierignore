@@ -1,0 +1,9 @@
+.next
+node_modules
+package-lock.json
+next-env.d.ts
+*.pdf
+# planning docs supplied with the assignment — keep their original formatting
+PRD.md
+SRS.md
+CLAUDE_CODE_MASTER_PROMPT.md
