@@ -1,0 +1,51 @@
+# CUSTOMER_CONVERSATIONS
+
+> **Not yet conducted.** These three conversations must be real (10–15 minutes each, with people who pay for LLM APIs). Nothing below is filled in until they happen. The guide and template are here to make the calls quick and useful.
+
+## Who to talk to
+
+Developers, founders or engineering leads whose team pays an LLM API bill, ideally ≥ $200/month. Good places to find them fast: your own network and alumni groups, Indie Hackers, r/LocalLLaMA and r/LLMDevs, AI-builder Discords, and founders posting about API costs on X/LinkedIn.
+
+## Interview guide (≈12 minutes)
+
+1. **Context (2 min)**: What do you build? Which models/providers? Roughly how many requests a month?
+2. **Spend (2 min)**: What's your monthly LLM bill, roughly? Has it changed recently? Who notices when it goes up?
+3. **Last time it hurt (3 min)**: Tell me about the last time the bill surprised you. What did you do? What did you search for?
+4. **Current behaviour (2 min)**: Have you ever switched models to save money? Used prompt caching or batch? Why or why not?
+5. **Trust (2 min)**: If a free tool said you could save 40%, what would you need to see to believe it? What would make you ignore it?
+6. **Close (1 min)**: Would you enter your email to save a report? Would you take a call about discounted capacity? Anything I should have asked?
+
+Ask about past behaviour, not hypotheticals. Write quotes down word for word.
+
+## Template (copy once per conversation, 150–300 words each)
+
+```markdown
+## Conversation N — <name or initials>, <date>
+
+- **Role:**
+- **Company stage:**
+- **Approx. monthly LLM spend:**
+- **Models / providers used:**
+
+**Direct quotes**
+
+> "…"
+> "…"
+> "…"
+
+**Most surprising thing they said:**
+
+**What it changed in the product:**
+```
+
+## Conversation 1
+
+_Pending._
+
+## Conversation 2
+
+_Pending._
+
+## Conversation 3
+
+_Pending._
