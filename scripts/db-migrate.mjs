@@ -27,4 +27,6 @@ for (const statement of statements) {
 const tables = await sql.query(
   "select table_name from information_schema.tables where table_schema = 'public' order by 1",
 );
-console.log(`Applied ${statements.length} statements. Tables: ${tables.map((t) => t.table_name).join(", ")}`);
+console.log(
+  `Applied ${statements.length} statements. Tables: ${tables.map((t) => t.table_name).join(", ")}`,
+);
