@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ResultsSummary } from "@/features/results/results-summary";
 import type { CatalogSummary } from "@/lib/catalog/summary";
+import type { WorkloadAnalysis } from "@/lib/cost-engine";
 import { LIMITS, type WorkloadLine } from "@/lib/domain/workload";
 import { createInitialDraft, validateDraftLine, type DraftField, type LineErrors } from "./draft";
 import { createDraftStore, DRAFT_STORAGE_KEY, type DraftStore } from "./draft-store";
@@ -20,12 +22,37 @@ function browserStorage(): Storage | null {
 type SubmitState =
   | { status: "idle" }
   | { status: "invalid"; count: number }
-  | { status: "valid"; lines: WorkloadLine[] };
+  | { status: "loading" }
+  | { status: "error"; message: string }
+  | { status: "done"; analysis: WorkloadAnalysis };
+
+export type AnalyzeFn = (lines: WorkloadLine[]) => Promise<WorkloadAnalysis>;
+
+/** Calls the deterministic engine on the server. */
+export const analyzeViaApi: AnalyzeFn = async (lines) => {
+  const res = await fetch("/api/analyze", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ lines }),
+  });
+  const body = (await res.json().catch(() => null)) as
+    { ok: true; analysis: WorkloadAnalysis } | { ok: false; message: string } | null;
+  if (!res.ok || !body || !body.ok) {
+    throw new Error(body && !body.ok ? body.message : `Request failed (${res.status}).`);
+  }
+  return body.analysis;
+};
 
 const noopSubscribe = () => () => {};
 const nullSnapshot = () => null;
 
-export function WorkloadBuilder({ catalog }: { catalog: CatalogSummary }) {
+export function WorkloadBuilder({
+  catalog,
+  analyze = analyzeViaApi,
+}: {
+  catalog: CatalogSummary;
+  analyze?: AnalyzeFn;
+}) {
   // The store only exists in the browser: the server can't read the saved draft,
   // and prerendering must not generate random ids. During server render and
   // hydration the snapshot is null, so both sides render the same placeholder.
@@ -39,7 +66,7 @@ export function WorkloadBuilder({ catalog }: { catalog: CatalogSummary }) {
   );
   const [errors, setErrors] = useState<Record<string, LineErrors>>({});
   const [submitted, setSubmitted] = useState<SubmitState>({ status: "idle" });
-  const statusRef = useRef<HTMLDivElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
 
   // Keep tabs in sync: another tab editing the draft updates this one.
   useEffect(() => {
@@ -85,7 +112,7 @@ export function WorkloadBuilder({ catalog }: { catalog: CatalogSummary }) {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const { next, lines } = validateAll();
     setErrors(next);
@@ -99,8 +126,18 @@ export function WorkloadBuilder({ catalog }: { catalog: CatalogSummary }) {
         document.getElementById(`${firstLine.id}-${firstField}`)?.focus();
       return;
     }
-    setSubmitted({ status: "valid", lines });
-    requestAnimationFrame(() => statusRef.current?.focus());
+    setSubmitted({ status: "loading" });
+    try {
+      const analysis = await analyze(lines);
+      setSubmitted({ status: "done", analysis });
+      // Move focus to the results so screen-reader and keyboard users hear them.
+      requestAnimationFrame(() => resultsRef.current?.focus());
+    } catch (error) {
+      setSubmitted({
+        status: "error",
+        message: error instanceof Error ? error.message : "Something went wrong.",
+      });
+    }
   };
 
   const handleReset = () => {
@@ -163,9 +200,10 @@ export function WorkloadBuilder({ catalog }: { catalog: CatalogSummary }) {
           </button>
           <button
             type="submit"
-            className="min-h-11 rounded-lg bg-ink px-6 text-sm font-semibold text-white shadow-sm hover:bg-ink/90"
+            disabled={submitted.status === "loading"}
+            className="min-h-11 rounded-lg bg-ink px-6 text-sm font-semibold text-white shadow-sm hover:bg-ink/90 disabled:opacity-60"
           >
-            Calculate savings
+            {submitted.status === "loading" ? "Calculating…" : "Calculate savings"}
           </button>
         </div>
       </div>
@@ -174,17 +212,19 @@ export function WorkloadBuilder({ catalog }: { catalog: CatalogSummary }) {
         Your draft is saved in this browser only, so it survives a reload.
       </p>
 
-      {submitted.status === "valid" && (
+      {submitted.status === "error" && (
         <div
-          ref={statusRef}
-          tabIndex={-1}
-          role="status"
-          className="rounded-lg border border-accent/30 bg-accent-soft px-4 py-3 text-sm text-accent-strong"
+          role="alert"
+          className="rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger"
         >
-          {submitted.lines.length === 1
-            ? "Your workload is"
-            : `All ${submitted.lines.length} workloads are`}{" "}
-          valid. The cost engine is still being built, so savings can&apos;t be calculated yet.
+          We couldn&apos;t calculate your estimate: {submitted.message} Your inputs are saved;
+          please try again.
+        </div>
+      )}
+
+      {submitted.status === "done" && (
+        <div ref={resultsRef} tabIndex={-1} className="mt-4 outline-none">
+          <ResultsSummary analysis={submitted.analysis} />
         </div>
       )}
     </form>

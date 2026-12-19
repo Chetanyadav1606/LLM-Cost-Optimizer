@@ -1,29 +1,22 @@
 // @vitest-environment happy-dom
 import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { WorkloadBuilder } from "@/features/workloads/workload-builder";
-import type { CatalogSummary } from "@/lib/catalog/summary";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { WorkloadBuilder, type AnalyzeFn } from "@/features/workloads/workload-builder";
+import { toCatalogSummary } from "@/lib/catalog";
+import { analyzeWorkload } from "@/lib/cost-engine";
+import { catalog as engineCatalog, tiers } from "../cost-engine/fixtures";
 
-const catalog: CatalogSummary = {
-  providers: [
-    {
-      id: "acme",
-      name: "Acme AI",
-      models: [
-        { id: "acme-large", displayName: "Acme Large", sizeClass: "flagship" },
-        { id: "acme-small", displayName: "Acme Small", sizeClass: "small" },
-      ],
-    },
-  ],
-};
+// The fictional engine fixtures: providers "alpha" (Alpha Big / Alpha Small) and "beta".
+const catalog = toCatalogSummary(engineCatalog);
+const realEngine: AnalyzeFn = async (lines) => analyzeWorkload({ lines }, engineCatalog, tiers);
 
 beforeEach(() => localStorage.clear());
 afterEach(cleanup);
 
 async function fillFirstLine(user: ReturnType<typeof userEvent.setup>) {
-  await user.selectOptions(screen.getByLabelText("Provider"), "acme");
-  await user.selectOptions(screen.getByLabelText("Current model"), "acme-large");
+  await user.selectOptions(screen.getByLabelText("Provider"), "alpha");
+  await user.selectOptions(screen.getByLabelText("Current model"), "alpha-big");
   await user.type(screen.getByLabelText("Requests per month"), "40k");
   await user.type(screen.getByLabelText("Avg. input tokens"), "3000");
   await user.type(screen.getByLabelText("Avg. output tokens"), "400");
@@ -54,14 +47,32 @@ describe("WorkloadBuilder", () => {
     expect(screen.getByLabelText("Provider").getAttribute("aria-invalid")).toBe("true");
   });
 
-  it("accepts a fully filled workload", async () => {
+  it("calculates and shows the estimate for a fully filled workload", async () => {
     const user = userEvent.setup();
-    render(<WorkloadBuilder catalog={catalog} />);
+    const analyze = vi.fn(realEngine);
+    render(<WorkloadBuilder catalog={catalog} analyze={analyze} />);
     await screen.findByLabelText("Provider");
     await fillFirstLine(user);
     await user.click(screen.getByRole("button", { name: "Calculate savings" }));
+
+    expect(analyze).toHaveBeenCalledOnce();
+    expect(analyze.mock.calls[0][0][0]).toMatchObject({ requestsPerMonth: 40_000 });
+    expect(await screen.findByRole("heading", { name: "Your estimate" })).toBeTruthy();
     expect(screen.queryByRole("alert")).toBeNull();
-    expect(screen.getByRole("status").textContent).toMatch(/workload is valid/);
+  });
+
+  it("keeps the inputs and shows a clear error when the calculation fails", async () => {
+    const user = userEvent.setup();
+    const failing: AnalyzeFn = async () => {
+      throw new Error("Network down.");
+    };
+    render(<WorkloadBuilder catalog={catalog} analyze={failing} />);
+    await screen.findByLabelText("Provider");
+    await fillFirstLine(user);
+    await user.click(screen.getByRole("button", { name: "Calculate savings" }));
+
+    expect((await screen.findByRole("alert")).textContent).toMatch(/Network down/);
+    expect(screen.getByLabelText("Requests per month")).toHaveProperty("value", "40k");
   });
 
   it("duplicates and removes a workload by its name", async () => {
