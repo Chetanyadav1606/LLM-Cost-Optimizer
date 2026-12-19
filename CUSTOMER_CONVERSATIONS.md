@@ -17,6 +17,8 @@ Developers, founders or engineering leads whose team pays an LLM API bill, ideal
 
 Ask about past behaviour, not hypotheticals. Write quotes down word for word.
 
+For rehearsal only, there are three clearly labelled **simulated** practice interviews in [docs/research/SIMULATED_INTERVIEW_EXAMPLES.md](docs/research/SIMULATED_INTERVIEW_EXAMPLES.md). They are not customer research and are not counted below.
+
 ## Template (copy once per conversation, 150–300 words each)
 
 ```markdown
