@@ -1,3 +1,4 @@
+import { env } from "@/server/env";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
@@ -11,7 +12,7 @@ const description =
   "Describe your LLM workload and get a sourced, model-by-model breakdown of what you could save with cheaper models, caching, batch and routing. Free, no login.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.APP_BASE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(env.appBaseUrl),
   title: { default: "TokenWise: what should your LLM bill be?", template: "%s · TokenWise" },
   description,
   openGraph: { type: "website", siteName: "TokenWise", description },

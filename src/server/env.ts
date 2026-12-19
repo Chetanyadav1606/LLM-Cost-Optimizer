@@ -28,7 +28,13 @@ function readNumber(value: string | undefined, fallback: number): number {
 export function readEnv(source: Record<string, string | undefined> = process.env): ServerEnv {
   const empty = (v: string | undefined) => (v && v.trim() !== "" ? v.trim() : null);
   return {
-    appBaseUrl: (empty(source.APP_BASE_URL) ?? "http://localhost:3000").replace(/\/$/, ""),
+    appBaseUrl: (
+      empty(source.APP_BASE_URL) ??
+      // Set automatically on Vercel, e.g. "tokenwise.vercel.app".
+      (empty(source.VERCEL_PROJECT_PRODUCTION_URL)
+        ? `https://${source.VERCEL_PROJECT_PRODUCTION_URL}`
+        : "http://localhost:3000")
+    ).replace(/\/$/, ""),
     ipHashSalt: empty(source.IP_HASH_SALT) ?? "tokenwise-dev-salt",
     databaseUrl: empty(source.DATABASE_URL),
     llm: {

@@ -37,3 +37,6 @@ next-env.d.ts
 
 # assignment brief (company document; kept out of the public repo)
 Web Dev Assignment 2026 Credex.pdf
+
+.vercel
+.env*
