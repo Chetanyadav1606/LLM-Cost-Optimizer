@@ -1,0 +1,2351 @@
+{
+  "checkedAt": "2026-12-19",
+  "sources": [
+    {
+      "id": "artificial-analysis",
+      "name": "Artificial Analysis leaderboard + per-model pages",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "measures": "Intelligence Index v5.1 (composite); per-model pages list individual evals: Terminal-Bench 4.1/2.1 (agentic coding), FrontierCode-AA 2.0/SciCode/LiveCodeBench (coding), AA-LCR (long-context reasoning -> RAG proxy), AA-Omniscience accuracy & non-hallucination (factuality/grounding proxy), AutomationBench-AA & tau2/tau3 (agentic), GDPval-AA (knowledge work Elo), IFBench (instruction following -> extraction proxy), HLE/GPQA",
+      "loaded": true,
+      "notes": "Loaded. No Coding Index or Agentic Index is published on the page (only Intelligence Index v5.1 plus capability-domain indexes). Per-model pages at https://artificialanalysis.ai/models/<slug> fetched for all 19 models. Excerpts are the FAQ strings 'Benchmark (score)' as returned by the fetch tool. Evals are reported for the top effort variant (Max/Xhigh/High), not API defaults. Eval coverage is uneven: older/small models have IFBench, tau2, LiveCodeBench; frontier models have newer evals (AutomationBench, GDP.pdf) instead."
+    },
+    {
+      "id": "lmarena-text",
+      "name": "LMArena (now arena.ai) Text Arena",
+      "url": "https://arena.ai/leaderboard/text",
+      "measures": "Human-preference Elo for chat (overall) plus category views: Coding, Instruction Following, Longer Query, Hard Prompts, Multi-Turn, Creative Writing, etc.",
+      "loaded": true,
+      "notes": "lmarena.ai 301-redirects to arena.ai. Last updated Dec 17, 2026 (9,505,901 votes, 431 models). Fetched page text only exposes top 15 rows (+ Pareto-frontier view + FAQ), so most models have no score visible -> null, not 'absent from arena'. Category pages fetched: /text/coding, /text/instruction-following, /text/longer-query (each top 15 only)."
+    },
+    {
+      "id": "lmarena-webdev",
+      "name": "Arena WebDev leaderboard",
+      "url": "https://arena.ai/leaderboard/webdev",
+      "measures": "Human-preference Elo for web app generation (coding)",
+      "loaded": true,
+      "notes": "Last updated Dec 18, 2026 (1,141,933 votes, 173 models). Only top 15 + Pareto list have visible scores. Haiku 5.5, Terra, Luna, Flash-Lite, Mistral Large 4, DeepSeek V4 Pro, Qwen3.8 27B appear only as slugs without scores; gpt-oss not present."
+    },
+    {
+      "id": "swebench",
+      "name": "SWE-bench leaderboard",
+      "url": "https://www.swebench.com/",
+      "measures": "% resolved on SWE-bench Verified/Bash Only",
+      "loaded": false,
+      "notes": "Page fetched but leaderboard table is rendered client-side; no rows in fetched content."
+    },
+    {
+      "id": "terminal-bench",
+      "name": "Terminal-Bench leaderboard (tbench.ai)",
+      "url": "https://www.tbench.ai/leaderboard",
+      "measures": "Agentic terminal task resolution rate (Terminal-Bench 4.1)",
+      "loaded": false,
+      "notes": "Page fetched; table headers present but zero rows (client-side render). Terminal-Bench 4.1/2.1 results are instead taken from Artificial Analysis model pages."
+    },
+    {
+      "id": "tau-bench",
+      "name": "tau-bench leaderboard",
+      "url": "https://taubench.com/",
+      "measures": "tau2-bench (retail/airline/telecom) and tau3-banking pass^1",
+      "loaded": true,
+      "notes": "Loaded but only top 3 per board shown; none of the 19 target models appear (top entries are Qwen 3.8 Max, Claude Opus 5, Grok 4.5, Qwen3.5-397B, Gemini 3.0 Pro, Claude Opus 4.5). No usable scores. AA pages carry tau2/tau3 numbers for some models instead."
+    },
+    {
+      "id": "facts-grounding",
+      "name": "FACTS Grounding leaderboard",
+      "url": "https://www.kaggle.com/benchmarks/google/facts-grounding",
+      "measures": "Grounded long-document answering factuality",
+      "loaded": false,
+      "notes": "Kaggle page returned only its title (JS-rendered). https://deepmind.google/facts-grounding/ returned 404. AA-Omniscience and AA-LCR used as grounding/RAG proxies instead."
+    },
+    {
+      "id": "ifeval",
+      "name": "IFEval public leaderboard",
+      "url": null,
+      "measures": "Instruction following",
+      "loaded": false,
+      "notes": "Not attempted separately: no current public IFEval leaderboard identified; AA's IFBench (only for small/open models) and Arena Instruction Following category used instead."
+    },
+    {
+      "id": "provider-anthropic-haiku-5-5",
+      "name": "Anthropic - Introducing Claude Haiku 5.5 (Oct 7, 2026)",
+      "url": "https://anthropic.com/news/claude-haiku-5-5",
+      "measures": "Provider-reported benchmarks for Haiku 5.5 with GPT-6 Luna and Sonnet 5.5 comparison columns",
+      "loaded": true,
+      "notes": "Provider-reported. Effort level for table not stated. Table column alignment reconstructed by fetch tool from row order."
+    },
+    {
+      "id": "provider-google-gemini-3-5-flash-lite",
+      "name": "Google DeepMind Gemini 3.5 Flash-Lite model card (21 July 2026)",
+      "url": "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/",
+      "measures": "Provider-reported benchmarks",
+      "loaded": true,
+      "notes": "Provider-reported; thinking level not stated."
+    },
+    {
+      "id": "provider-mistral-small-4",
+      "name": "Mistral - Mistral Small 4 announcement (Mar 16, 2026)",
+      "url": "https://mistral.ai/news/mistral-small-4/",
+      "measures": "Provider-reported benchmarks",
+      "loaded": true,
+      "notes": "Most numbers are in chart images; only AA LCR 0.72 is in text."
+    },
+    {
+      "id": "provider-deepseek-v4-pro",
+      "name": "DeepSeek-V4-Pro GA Release note (2026/08/13)",
+      "url": "https://api-docs.deepseek.com/news/news260813",
+      "measures": "Provider-reported benchmarks",
+      "loaded": true,
+      "notes": "Loaded but benchmark table is an image only; no extractable numbers."
+    }
+  ],
+  "models": [
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.3-astra",
+      "notes": "AA page also cites GPT-6.3 Astra (Xhigh) = 59. No AA-LCR/GDPval/IFBench shown for this model.",
+      "scores": [
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA Intelligence Index v5.1",
+          "value": 61,
+          "rank": 2,
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "excerpt": "GPT-6.3 Astra Max | 61",
+          "variantNote": "Intelligence Index is for (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 4.1",
+          "value": "63.6%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+          "excerpt": "Terminal-Bench 4.1 (63.6%)",
+          "variantNote": "GPT-6.3 Astra (Persistent) per page FAQ; Intelligence Index is for (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "FrontierCode-AA 2.0",
+          "value": "48.1%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+          "excerpt": "FrontierCode-AA 2.0 (48.1%)",
+          "variantNote": "GPT-6.3 Astra (Persistent) per page FAQ; Intelligence Index is for (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Accuracy",
+          "value": "66.23%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+          "excerpt": "AA-Omniscience v1.1 Accuracy (66.23%)",
+          "variantNote": "GPT-6.3 Astra (Persistent) per page FAQ; Intelligence Index is for (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": "33.66%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+          "excerpt": "AA-Omniscience v1.1 Non-Hallucination Rate (33.66%)",
+          "variantNote": "GPT-6.3 Astra (Persistent) per page FAQ; Intelligence Index is for (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AutomationBench-AA",
+          "value": "84.5%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+          "excerpt": "AutomationBench-AA (84.5%)",
+          "variantNote": "GPT-6.3 Astra (Persistent) per page FAQ; Intelligence Index is for (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "HLE-Diamond",
+          "value": "74.6%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+          "excerpt": "HLE-Diamond (74.6%)",
+          "variantNote": "GPT-6.3 Astra (Persistent) per page FAQ; Intelligence Index is for (Max)"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (overall)",
+          "value": 1550,
+          "rank": 1,
+          "url": "https://arena.ai/leaderboard/text",
+          "excerpt": "1. 1,550 GPT-6.3 Astra Max",
+          "variantNote": "Max"
+        },
+        {
+          "sourceId": "lmarena-webdev",
+          "metric": "Arena WebDev Elo",
+          "value": 1942,
+          "rank": 1,
+          "url": "https://arena.ai/leaderboard/webdev",
+          "excerpt": "1 | GPT-6.3 Astra (Max) | 1,942",
+          "variantNote": "Max"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (Coding category)",
+          "value": 1575,
+          "rank": 1,
+          "url": "https://arena.ai/leaderboard/text/coding",
+          "excerpt": "1 | GPT-6.3 Astra (Max) | 1,575",
+          "variantNote": "Max"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (Instruction Following category)",
+          "value": 1529,
+          "rank": 2,
+          "url": "https://arena.ai/leaderboard/text/instruction-following",
+          "excerpt": "2 | GPT-6.3 Astra (Max) | 1,529",
+          "variantNote": "Max"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (Longer Query category)",
+          "value": 1545,
+          "rank": 3,
+          "url": "https://arena.ai/leaderboard/text/longer-query",
+          "excerpt": "3 | GPT-6.3 Astra (Max) | 1,545",
+          "variantNote": "Max"
+        }
+      ]
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.2-sol",
+      "notes": "",
+      "scores": [
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA Intelligence Index v5.1",
+          "value": 54,
+          "rank": 7,
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "excerpt": "GPT-6.2 Sol Max | 54",
+          "variantNote": "GPT-6.2 Sol (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 4.1",
+          "value": "60.1%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+          "excerpt": "Terminal-Bench 4.1 (60.1%)",
+          "variantNote": "GPT-6.2 Sol (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "FrontierCode-AA 2.0",
+          "value": "44.4%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+          "excerpt": "FrontierCode-AA 2.0 (44.4%)",
+          "variantNote": "GPT-6.2 Sol (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Accuracy",
+          "value": "61.63%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+          "excerpt": "AA-Omniscience v1.1 Accuracy (61.63%)",
+          "variantNote": "GPT-6.2 Sol (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": "44.57%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+          "excerpt": "AA-Omniscience v1.1 Non-Hallucination Rate (44.57%)",
+          "variantNote": "GPT-6.2 Sol (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AutomationBench-AA",
+          "value": "68.9%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+          "excerpt": "AutomationBench-AA (68.9%)",
+          "variantNote": "GPT-6.2 Sol (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GDPval-AA v2.1 (Elo)",
+          "value": "1549",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+          "excerpt": "GDPval-AA v2.1 (1549)",
+          "variantNote": "GPT-6.2 Sol (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "HLE-Diamond",
+          "value": "64.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+          "excerpt": "HLE-Diamond (64.0%)",
+          "variantNote": "GPT-6.2 Sol (Max)"
+        },
+        {
+          "sourceId": "lmarena-webdev",
+          "metric": "Arena WebDev Elo",
+          "value": 1755,
+          "rank": 10,
+          "url": "https://arena.ai/leaderboard/webdev",
+          "excerpt": "10 | GPT-6.2 Sol (Max) | 1,755",
+          "variantNote": "Max"
+        }
+      ]
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.1-terra",
+      "notes": "",
+      "scores": [
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA Intelligence Index v5.1",
+          "value": 47,
+          "rank": 10,
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "excerpt": "GPT-6.1 Terra Max | 47",
+          "variantNote": "GPT-6.1 Terra (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 4.1",
+          "value": "56.6%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+          "excerpt": "Terminal-Bench 4.1 (56.6%)",
+          "variantNote": "GPT-6.1 Terra (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "FrontierCode-AA 2.0",
+          "value": "42.1%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+          "excerpt": "FrontierCode-AA 2.0 (42.1%)",
+          "variantNote": "GPT-6.1 Terra (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "SciCode",
+          "value": "55.1%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+          "excerpt": "SciCode (55.1%)",
+          "variantNote": "GPT-6.1 Terra (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-LCR v1.1",
+          "value": "82.7%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+          "excerpt": "AA-LCR v1.1 (82.7%)",
+          "variantNote": "GPT-6.1 Terra (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Accuracy",
+          "value": "47.63%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+          "excerpt": "AA-Omniscience v1.1 Accuracy (47.63%)",
+          "variantNote": "GPT-6.1 Terra (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": "65.50%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+          "excerpt": "AA-Omniscience v1.1 Non-Hallucination Rate (65.50%)",
+          "variantNote": "GPT-6.1 Terra (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AutomationBench-AA",
+          "value": "64.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+          "excerpt": "AutomationBench-AA (64.0%)",
+          "variantNote": "GPT-6.1 Terra (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GDPval-AA v2.1 (Elo)",
+          "value": "1476",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+          "excerpt": "GDPval-AA v2.1 (1476)",
+          "variantNote": "GPT-6.1 Terra (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "HLE-Diamond",
+          "value": "47.3%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+          "excerpt": "HLE-Diamond (47.3%)",
+          "variantNote": "GPT-6.1 Terra (Max)"
+        }
+      ]
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6-luna",
+      "notes": "AA lists other effort levels: Xhigh 21, High 19, Medium 16, Low 9, Non-reasoning 9. A search snippet of an AA releases page claimed 37 for Luna (max) but that page was not fetched and conflicts with the fetched model page (24); not used.",
+      "scores": [
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA Intelligence Index v5.1",
+          "value": 24,
+          "rank": 33,
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "excerpt": "GPT-6 Luna Max | 24",
+          "variantNote": "GPT-6 Luna (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 4.1",
+          "value": "12.6%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-luna",
+          "excerpt": "Terminal-Bench 4.1 (12.6%)",
+          "variantNote": "GPT-6 Luna (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "FrontierCode-AA 2.0",
+          "value": "25.2%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-luna",
+          "excerpt": "FrontierCode-AA 2.0 (25.2%)",
+          "variantNote": "GPT-6 Luna (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "SciCode",
+          "value": "54.6%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-luna",
+          "excerpt": "SciCode (54.6%)",
+          "variantNote": "GPT-6 Luna (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-LCR v1.1",
+          "value": "83.3%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-luna",
+          "excerpt": "AA-LCR v1.1 (83.3%)",
+          "variantNote": "GPT-6 Luna (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Accuracy",
+          "value": "39.63%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-luna",
+          "excerpt": "AA-Omniscience v1.1 Accuracy (39.63%)",
+          "variantNote": "GPT-6 Luna (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": "20.65%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-luna",
+          "excerpt": "AA-Omniscience v1.1 Non-Hallucination Rate (20.65%)",
+          "variantNote": "GPT-6 Luna (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AutomationBench-AA",
+          "value": "45.9%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-luna",
+          "excerpt": "AutomationBench-AA (45.9%)",
+          "variantNote": "GPT-6 Luna (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GDPval-AA v2.1 (Elo)",
+          "value": "1446",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-luna",
+          "excerpt": "GDPval-AA v2.1 (1446)",
+          "variantNote": "GPT-6 Luna (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "HLE-Diamond",
+          "value": "22.2%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-6-luna",
+          "excerpt": "HLE-Diamond (22.2%)",
+          "variantNote": "GPT-6 Luna (Max)"
+        },
+        {
+          "sourceId": "provider-anthropic-haiku-5-5",
+          "metric": "Terminal-Bench 4.0 (reported by Anthropic as comparison)",
+          "value": "16.4%",
+          "rank": null,
+          "url": "https://anthropic.com/news/claude-haiku-5-5",
+          "excerpt": "Agentic coding: Terminal-Bench 4.0 | GPT-6 Luna 16.4%",
+          "variantNote": "competitor-reported (Anthropic page), not OpenAI; variant not stated"
+        },
+        {
+          "sourceId": "provider-anthropic-haiku-5-5",
+          "metric": "OSWorld 2.1 offline subset (reported by Anthropic as comparison)",
+          "value": "48.9%",
+          "rank": null,
+          "url": "https://anthropic.com/news/claude-haiku-5-5",
+          "excerpt": "Computer use: OSWorld 2.1 (offline subset) | GPT-6 Luna 48.9%",
+          "variantNote": "competitor-reported; variant not stated"
+        }
+      ]
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-fable-5-2",
+      "notes": "AA Intelligence Index by effort: Max 62, Xhigh 59, High 58, Medium 54, Low 51.",
+      "scores": [
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA Intelligence Index v5.1",
+          "value": 62,
+          "rank": 1,
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "excerpt": "Claude Fable 5.2 Max, Default Fallback | 62 (stated #1)",
+          "variantNote": "Claude Fable 5.2 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 4.1",
+          "value": "61.6%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+          "excerpt": "Terminal-Bench 4.1 (61.6%)",
+          "variantNote": "Claude Fable 5.2 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "FrontierCode-AA 2.0",
+          "value": "48.8%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+          "excerpt": "FrontierCode-AA 2.0 (48.8%)",
+          "variantNote": "Claude Fable 5.2 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "SciCode",
+          "value": "67.7%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+          "excerpt": "SciCode (67.7%)",
+          "variantNote": "Claude Fable 5.2 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-LCR v1.1",
+          "value": "83.3%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+          "excerpt": "AA-LCR v1.1 (83.3%)",
+          "variantNote": "Claude Fable 5.2 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Accuracy",
+          "value": "79.13%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+          "excerpt": "AA-Omniscience v1.1 Accuracy (79.13%)",
+          "variantNote": "Claude Fable 5.2 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": "40.73%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+          "excerpt": "AA-Omniscience v1.1 Non-Hallucination Rate (40.73%)",
+          "variantNote": "Claude Fable 5.2 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AutomationBench-AA",
+          "value": "81.3%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+          "excerpt": "AutomationBench-AA (81.3%)",
+          "variantNote": "Claude Fable 5.2 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GDPval-AA v2.1 (Elo)",
+          "value": "1833",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+          "excerpt": "GDPval-AA v2.1 (1833)",
+          "variantNote": "Claude Fable 5.2 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "HLE-Diamond",
+          "value": "80.2%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+          "excerpt": "HLE-Diamond (80.2%)",
+          "variantNote": "Claude Fable 5.2 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (overall)",
+          "value": 1507,
+          "rank": 6,
+          "url": "https://arena.ai/leaderboard/text",
+          "excerpt": "6. Anthropic Claude Fable 5.2 Max 1,507",
+          "variantNote": "Max"
+        },
+        {
+          "sourceId": "lmarena-webdev",
+          "metric": "Arena WebDev Elo",
+          "value": 1818,
+          "rank": 3,
+          "url": "https://arena.ai/leaderboard/webdev",
+          "excerpt": "3 | Claude Fable 5.2 (xHigh) (Anthropic) | 1,818",
+          "variantNote": "xHigh"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (Instruction Following category)",
+          "value": 1501,
+          "rank": 9,
+          "url": "https://arena.ai/leaderboard/text/instruction-following",
+          "excerpt": "9 | Claude Fable 5.2 (Max) | 1,501",
+          "variantNote": "Max"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (Longer Query category)",
+          "value": 1517,
+          "rank": 8,
+          "url": "https://arena.ai/leaderboard/text/longer-query",
+          "excerpt": "8 | Claude Fable 5.2 (Max) | 1,517",
+          "variantNote": "Max"
+        }
+      ]
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-opus-5-5",
+      "notes": "AA Intelligence Index by effort: Max 55, Xhigh 54, High 48, Medium 45, Low 32.",
+      "scores": [
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA Intelligence Index v5.1",
+          "value": 55,
+          "rank": 4,
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "excerpt": "Claude Opus 5.5 Max, Default Fallback | 55",
+          "variantNote": "Claude Opus 5.5 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 4.1",
+          "value": "59.1%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "excerpt": "Terminal-Bench 4.1 (59.1%)",
+          "variantNote": "Claude Opus 5.5 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "FrontierCode-AA 2.0",
+          "value": "46.9%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "excerpt": "FrontierCode-AA 2.0 (46.9%)",
+          "variantNote": "Claude Opus 5.5 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "SciCode",
+          "value": "66.9%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "excerpt": "SciCode (66.9%)",
+          "variantNote": "Claude Opus 5.5 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-LCR v1.1",
+          "value": "84.7%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "excerpt": "AA-LCR v1.1 (84.7%)",
+          "variantNote": "Claude Opus 5.5 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Accuracy",
+          "value": "65.50%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "excerpt": "AA-Omniscience v1.1 Accuracy (65.50%)",
+          "variantNote": "Claude Opus 5.5 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": "49.66%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "excerpt": "AA-Omniscience v1.1 Non-Hallucination Rate (49.66%)",
+          "variantNote": "Claude Opus 5.5 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AutomationBench-AA",
+          "value": "64.7%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "excerpt": "AutomationBench-AA (64.7%)",
+          "variantNote": "Claude Opus 5.5 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GDPval-AA v2.1 (Elo)",
+          "value": "1866",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "excerpt": "GDPval-AA v2.1 (1866)",
+          "variantNote": "Claude Opus 5.5 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "HLE-Diamond",
+          "value": "67.9%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "excerpt": "HLE-Diamond (67.9%)",
+          "variantNote": "Claude Opus 5.5 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (overall)",
+          "value": 1504,
+          "rank": 8,
+          "url": "https://arena.ai/leaderboard/text",
+          "excerpt": "8. Anthropic Claude Opus 5.5 High 1,504",
+          "variantNote": "High"
+        },
+        {
+          "sourceId": "lmarena-webdev",
+          "metric": "Arena WebDev Elo",
+          "value": 1819,
+          "rank": 2,
+          "url": "https://arena.ai/leaderboard/webdev",
+          "excerpt": "2 | Claude Opus 5.5 (Max) (Anthropic) | 1,819",
+          "variantNote": "Max"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (Coding category)",
+          "value": 1543,
+          "rank": 14,
+          "url": "https://arena.ai/leaderboard/text/coding",
+          "excerpt": "14 | Claude Opus 5.5 (High) | 1,543",
+          "variantNote": "High"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (Instruction Following category)",
+          "value": 1512,
+          "rank": 5,
+          "url": "https://arena.ai/leaderboard/text/instruction-following",
+          "excerpt": "5 | Claude Opus 5.5 (High) | 1,512",
+          "variantNote": "High"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (Longer Query category)",
+          "value": 1521,
+          "rank": 7,
+          "url": "https://arena.ai/leaderboard/text/longer-query",
+          "excerpt": "7 | Claude Opus 5.5 (High) | 1,521",
+          "variantNote": "High"
+        }
+      ]
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-sonnet-5-5",
+      "notes": "AA Intelligence Index by effort: Max 52, Xhigh 46, High 38, Medium 28, Low 23.",
+      "scores": [
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA Intelligence Index v5.1",
+          "value": 52,
+          "rank": 8,
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "excerpt": "Claude Sonnet 5.5 Max, Default Fallback | 52",
+          "variantNote": "Claude Sonnet 5.5 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 4.1",
+          "value": "65.2%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "excerpt": "Terminal-Bench 4.1 (65.2%)",
+          "variantNote": "Claude Sonnet 5.5 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "FrontierCode-AA 2.0",
+          "value": "41.9%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "excerpt": "FrontierCode-AA 2.0 (41.9%)",
+          "variantNote": "Claude Sonnet 5.5 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "SciCode",
+          "value": "61.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "excerpt": "SciCode (61.0%)",
+          "variantNote": "Claude Sonnet 5.5 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-LCR v1.1",
+          "value": "82.7%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "excerpt": "AA-LCR v1.1 (82.7%)",
+          "variantNote": "Claude Sonnet 5.5 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Accuracy",
+          "value": "51.47%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "excerpt": "AA-Omniscience v1.1 Accuracy (51.47%)",
+          "variantNote": "Claude Sonnet 5.5 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": "56.73%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "excerpt": "AA-Omniscience v1.1 Non-Hallucination Rate (56.73%)",
+          "variantNote": "Claude Sonnet 5.5 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AutomationBench-AA",
+          "value": "69.3%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "excerpt": "AutomationBench-AA (69.3%)",
+          "variantNote": "Claude Sonnet 5.5 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GDPval-AA v2.1 (Elo)",
+          "value": "1838",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "excerpt": "GDPval-AA v2.1 (1838)",
+          "variantNote": "Claude Sonnet 5.5 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "HLE-Diamond",
+          "value": "53.3%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "excerpt": "HLE-Diamond (53.3%)",
+          "variantNote": "Claude Sonnet 5.5 (Max, Default Fallback)"
+        },
+        {
+          "sourceId": "lmarena-webdev",
+          "metric": "Arena WebDev Elo",
+          "value": 1771,
+          "rank": 5,
+          "url": "https://arena.ai/leaderboard/webdev",
+          "excerpt": "5 | Claude Sonnet 5.5 (xHigh) (Anthropic) | 1,771",
+          "variantNote": "xHigh"
+        },
+        {
+          "sourceId": "provider-anthropic-haiku-5-5",
+          "metric": "Terminal-Bench 4.0 (provider-reported)",
+          "value": "70.6%",
+          "rank": null,
+          "url": "https://anthropic.com/news/claude-haiku-5-5",
+          "excerpt": "Agentic coding: Terminal-Bench 4.0 | Sonnet 5.5 70.6%",
+          "variantNote": "reference column on Haiku 5.5 page; effort not stated"
+        },
+        {
+          "sourceId": "provider-anthropic-haiku-5-5",
+          "metric": "OSWorld 2.1 offline subset (provider-reported)",
+          "value": "83.9%",
+          "rank": null,
+          "url": "https://anthropic.com/news/claude-haiku-5-5",
+          "excerpt": "Computer use: OSWorld 2.1 (offline subset) | Sonnet 5.5 83.9%",
+          "variantNote": "effort not stated"
+        }
+      ]
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-haiku-5-5",
+      "notes": "AA Intelligence Index by effort: Max 34, Xhigh 31, High 26, Medium 22, Low 17.",
+      "scores": [
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA Intelligence Index v5.1",
+          "value": 34,
+          "rank": 22,
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "excerpt": "Claude Haiku 5.5 Max | 34",
+          "variantNote": "Claude Haiku 5.5 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 4.1",
+          "value": "33.3%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+          "excerpt": "Terminal-Bench 4.1 (33.3%)",
+          "variantNote": "Claude Haiku 5.5 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "FrontierCode-AA 2.0",
+          "value": "34.9%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+          "excerpt": "FrontierCode-AA 2.0 (34.9%)",
+          "variantNote": "Claude Haiku 5.5 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "SciCode",
+          "value": "55.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+          "excerpt": "SciCode (55.0%)",
+          "variantNote": "Claude Haiku 5.5 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-LCR v1.1",
+          "value": "82.7%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+          "excerpt": "AA-LCR v1.1 (82.7%)",
+          "variantNote": "Claude Haiku 5.5 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Accuracy",
+          "value": "34.67%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+          "excerpt": "AA-Omniscience v1.1 Accuracy (34.67%)",
+          "variantNote": "Claude Haiku 5.5 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": "65.77%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+          "excerpt": "AA-Omniscience v1.1 Non-Hallucination Rate (65.77%)",
+          "variantNote": "Claude Haiku 5.5 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AutomationBench-AA",
+          "value": "45.9%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+          "excerpt": "AutomationBench-AA (45.9%)",
+          "variantNote": "Claude Haiku 5.5 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GDPval-AA v2.1 (Elo)",
+          "value": "1629",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+          "excerpt": "GDPval-AA v2.1 (1629)",
+          "variantNote": "Claude Haiku 5.5 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "HLE-Diamond",
+          "value": "29.6%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+          "excerpt": "HLE-Diamond (29.6%)",
+          "variantNote": "Claude Haiku 5.5 (Max)"
+        },
+        {
+          "sourceId": "provider-anthropic-haiku-5-5",
+          "metric": "GDPval-AA v2.1 (provider-reported)",
+          "value": 1620,
+          "rank": null,
+          "url": "https://anthropic.com/news/claude-haiku-5-5",
+          "excerpt": "Knowledge work: GDPval-AA v2.1 | 1620 (Haiku 4.5 735, GPT-6 Luna 1437, Sonnet 5.5 1840)",
+          "variantNote": "effort level not stated on page"
+        },
+        {
+          "sourceId": "provider-anthropic-haiku-5-5",
+          "metric": "OSWorld 2.1 offline subset (provider-reported)",
+          "value": "72.4%",
+          "rank": null,
+          "url": "https://anthropic.com/news/claude-haiku-5-5",
+          "excerpt": "Computer use: OSWorld 2.1 (offline subset) | 72.4% (GPT-6 Luna 48.9%)",
+          "variantNote": "effort level not stated"
+        },
+        {
+          "sourceId": "provider-anthropic-haiku-5-5",
+          "metric": "Terminal-Bench 4.0 (provider-reported)",
+          "value": "39.2%",
+          "rank": null,
+          "url": "https://anthropic.com/news/claude-haiku-5-5",
+          "excerpt": "Agentic coding: Terminal-Bench 4.0 | 39.2% (GPT-6 Luna 16.4%, Sonnet 5.5 70.6%)",
+          "variantNote": "effort level not stated"
+        },
+        {
+          "sourceId": "provider-anthropic-haiku-5-5",
+          "metric": "FrontierCode 1.1 Main (provider-reported)",
+          "value": "46.4%",
+          "rank": null,
+          "url": "https://anthropic.com/news/claude-haiku-5-5",
+          "excerpt": "Agentic coding: FrontierCode 1.1 (Main) | 46.4% (GPT-6 Luna 42.4%)",
+          "variantNote": "effort level not stated"
+        },
+        {
+          "sourceId": "provider-anthropic-haiku-5-5",
+          "metric": "Humanity's Last Exam no tools (provider-reported)",
+          "value": "45.9%",
+          "rank": null,
+          "url": "https://anthropic.com/news/claude-haiku-5-5",
+          "excerpt": "Humanity's Last Exam (no tools) | 45.9%",
+          "variantNote": "effort level not stated"
+        }
+      ]
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-4-carbon",
+      "notes": "AA Intelligence Index by effort: High 55, Medium 53, Low 50.",
+      "scores": [
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA Intelligence Index v5.1",
+          "value": 55,
+          "rank": 5,
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "excerpt": "Gemini 4 Carbon High | 55",
+          "variantNote": "Gemini 4 Carbon (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 4.1",
+          "value": "66.2%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+          "excerpt": "Terminal-Bench 4.1 (66.2%)",
+          "variantNote": "Gemini 4 Carbon (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "FrontierCode-AA 2.0",
+          "value": "40.6%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+          "excerpt": "FrontierCode-AA 2.0 (40.6%)",
+          "variantNote": "Gemini 4 Carbon (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Accuracy",
+          "value": "58.27%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+          "excerpt": "AA-Omniscience v1.1 Accuracy (58.27%)",
+          "variantNote": "Gemini 4 Carbon (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": "88.58%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+          "excerpt": "AA-Omniscience v1.1 Non-Hallucination Rate (88.58%)",
+          "variantNote": "Gemini 4 Carbon (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AutomationBench-AA",
+          "value": "77.5%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+          "excerpt": "AutomationBench-AA (77.5%)",
+          "variantNote": "Gemini 4 Carbon (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GDPval-AA v2.1 (Elo)",
+          "value": "1733",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+          "excerpt": "GDPval-AA v2.1 (1733)",
+          "variantNote": "Gemini 4 Carbon (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "HLE-Diamond",
+          "value": "69.1%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+          "excerpt": "HLE-Diamond (69.1%)",
+          "variantNote": "Gemini 4 Carbon (High)"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (overall)",
+          "value": 1527,
+          "rank": 2,
+          "url": "https://arena.ai/leaderboard/text",
+          "excerpt": "2. 1,527 Gemini 4 Carbon High",
+          "variantNote": "High"
+        },
+        {
+          "sourceId": "lmarena-webdev",
+          "metric": "Arena WebDev Elo",
+          "value": 1757,
+          "rank": 8,
+          "url": "https://arena.ai/leaderboard/webdev",
+          "excerpt": "8 | Gemini 4 Carbon (High) | 1,757",
+          "variantNote": "High"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (Coding category)",
+          "value": 1555,
+          "rank": 3,
+          "url": "https://arena.ai/leaderboard/text/coding",
+          "excerpt": "3 | Gemini 4 Carbon (High) | 1,555",
+          "variantNote": "High"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (Instruction Following category)",
+          "value": 1534,
+          "rank": 1,
+          "url": "https://arena.ai/leaderboard/text/instruction-following",
+          "excerpt": "1 | Gemini 4 Carbon (High) | 1,534",
+          "variantNote": "High"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (Longer Query category)",
+          "value": 1550,
+          "rank": 1,
+          "url": "https://arena.ai/leaderboard/text/longer-query",
+          "excerpt": "1 | Gemini 4 Carbon (High) | 1,550",
+          "variantNote": "High"
+        }
+      ]
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-4-neon",
+      "notes": "AA Intelligence Index by effort: Xhigh 59, High 57, Medium 51, Low 39.",
+      "scores": [
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA Intelligence Index v5.1",
+          "value": 59,
+          "rank": 3,
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "excerpt": "Gemini 4 Neon Xhigh | 59",
+          "variantNote": "Gemini 4 Neon (Xhigh)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 4.1",
+          "value": "65.2%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+          "excerpt": "Terminal-Bench 4.1 (65.2%)",
+          "variantNote": "Gemini 4 Neon (Xhigh)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "FrontierCode-AA 2.0",
+          "value": "44.4%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+          "excerpt": "FrontierCode-AA 2.0 (44.4%)",
+          "variantNote": "Gemini 4 Neon (Xhigh)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Accuracy",
+          "value": "60.47%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+          "excerpt": "AA-Omniscience v1.1 Accuracy (60.47%)",
+          "variantNote": "Gemini 4 Neon (Xhigh)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": "85.58%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+          "excerpt": "AA-Omniscience v1.1 Non-Hallucination Rate (85.58%)",
+          "variantNote": "Gemini 4 Neon (Xhigh)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AutomationBench-AA",
+          "value": "89.3%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+          "excerpt": "AutomationBench-AA (89.3%)",
+          "variantNote": "Gemini 4 Neon (Xhigh)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "HLE-Diamond",
+          "value": "71.3%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+          "excerpt": "HLE-Diamond (71.3%)",
+          "variantNote": "Gemini 4 Neon (Xhigh)"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (overall)",
+          "value": 1514,
+          "rank": 4,
+          "url": "https://arena.ai/leaderboard/text",
+          "excerpt": "4. 1,514 Gemini 4 Neon xHigh",
+          "variantNote": "xHigh"
+        },
+        {
+          "sourceId": "lmarena-webdev",
+          "metric": "Arena WebDev Elo",
+          "value": 1759,
+          "rank": 7,
+          "url": "https://arena.ai/leaderboard/webdev",
+          "excerpt": "7 | Gemini 4 Neon (xHigh) | 1,759",
+          "variantNote": "xHigh"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (Coding category)",
+          "value": 1553,
+          "rank": 4,
+          "url": "https://arena.ai/leaderboard/text/coding",
+          "excerpt": "4 | Gemini 4 Neon (xHigh) | 1,553",
+          "variantNote": "xHigh"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (Instruction Following category)",
+          "value": 1514,
+          "rank": 4,
+          "url": "https://arena.ai/leaderboard/text/instruction-following",
+          "excerpt": "4 | Gemini 4 Neon (xHigh) | 1,514",
+          "variantNote": "xHigh"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (Longer Query category)",
+          "value": 1530,
+          "rank": 4,
+          "url": "https://arena.ai/leaderboard/text/longer-query",
+          "excerpt": "4 | Gemini 4 Neon (xHigh) | 1,530",
+          "variantNote": "xHigh"
+        }
+      ]
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-3.5-flash-lite",
+      "notes": "No AA Intelligence Index. Absent from Arena text top-15.",
+      "scores": [
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 4.1",
+          "value": "1.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+          "excerpt": "Terminal-Bench 4.1 (1.0%)",
+          "variantNote": "Gemini 3.5 Flash-Lite (default reasoning effort 'minimal')"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 2.1",
+          "value": "53.6%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+          "excerpt": "Terminal-Bench 2.1 (53.6%)",
+          "variantNote": "Gemini 3.5 Flash-Lite (default reasoning effort 'minimal')"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "FrontierCode-AA 2.0",
+          "value": "6.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+          "excerpt": "FrontierCode-AA 2.0 (6.0%)",
+          "variantNote": "Gemini 3.5 Flash-Lite (default reasoning effort 'minimal')"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "SciCode",
+          "value": "41.3%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+          "excerpt": "SciCode (41.3%)",
+          "variantNote": "Gemini 3.5 Flash-Lite (default reasoning effort 'minimal')"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-LCR v1.1",
+          "value": "76.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+          "excerpt": "AA-LCR v1.1 (76.0%)",
+          "variantNote": "Gemini 3.5 Flash-Lite (default reasoning effort 'minimal')"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Accuracy",
+          "value": "26.50%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+          "excerpt": "AA-Omniscience v1.1 Accuracy (26.50%)",
+          "variantNote": "Gemini 3.5 Flash-Lite (default reasoning effort 'minimal')"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": "73.29%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+          "excerpt": "AA-Omniscience v1.1 Non-Hallucination Rate (73.29%)",
+          "variantNote": "Gemini 3.5 Flash-Lite (default reasoning effort 'minimal')"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AutomationBench-AA",
+          "value": "34.1%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+          "excerpt": "AutomationBench-AA (34.1%)",
+          "variantNote": "Gemini 3.5 Flash-Lite (default reasoning effort 'minimal')"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GDPval-AA v2.1 (Elo)",
+          "value": "997",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+          "excerpt": "GDPval-AA v2.1 (997)",
+          "variantNote": "Gemini 3.5 Flash-Lite (default reasoning effort 'minimal')"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "𝜏³-Banking",
+          "value": "17.5%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+          "excerpt": "𝜏³-Banking (17.5%)",
+          "variantNote": "Gemini 3.5 Flash-Lite (default reasoning effort 'minimal')"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "HLE-Diamond",
+          "value": "9.9%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+          "excerpt": "HLE-Diamond (9.9%)",
+          "variantNote": "Gemini 3.5 Flash-Lite (default reasoning effort 'minimal')"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GPQA Diamond",
+          "value": "83.8%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+          "excerpt": "GPQA Diamond (83.8%)",
+          "variantNote": "Gemini 3.5 Flash-Lite (default reasoning effort 'minimal')"
+        },
+        {
+          "sourceId": "provider-google-gemini-3-5-flash-lite",
+          "metric": "SWE-Bench Pro (Public) (provider-reported)",
+          "value": "54.2%",
+          "rank": null,
+          "url": "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/",
+          "excerpt": "SWE-Bench Pro (Public) | Gemini 3.5 Flash-Lite 54.2% | 3.1 Flash-Lite 38.3%",
+          "variantNote": "thinking level not stated"
+        },
+        {
+          "sourceId": "provider-google-gemini-3-5-flash-lite",
+          "metric": "Terminal-bench 2.1 Terminus-2 (provider-reported)",
+          "value": "54.0%",
+          "rank": null,
+          "url": "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/",
+          "excerpt": "Terminal-bench 2.1 | Agentic terminal coding; Terminus-2 harness | 54.0%",
+          "variantNote": "thinking level not stated"
+        },
+        {
+          "sourceId": "provider-google-gemini-3-5-flash-lite",
+          "metric": "OSWorld-Verified (provider-reported)",
+          "value": "74.0%",
+          "rank": null,
+          "url": "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/",
+          "excerpt": "OSWorld-Verified | Agentic computer use | 74.0%",
+          "variantNote": "thinking level not stated"
+        },
+        {
+          "sourceId": "provider-google-gemini-3-5-flash-lite",
+          "metric": "GDPVal-AA v2 Elo (provider-reported)",
+          "value": 1140,
+          "rank": null,
+          "url": "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/",
+          "excerpt": "GDPVal-AA v2 | Knowledge work (Elo) | 1140",
+          "variantNote": "thinking level not stated; note v2 vs AA's v2.1 (AA shows 997)"
+        },
+        {
+          "sourceId": "provider-google-gemini-3-5-flash-lite",
+          "metric": "GDM-MRCR v2 8-needle 128k (provider-reported)",
+          "value": "72.2%",
+          "rank": null,
+          "url": "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/",
+          "excerpt": "GDM-MRCR v2 (8-needle), 128k | Long-context performance (average) | 72.2%",
+          "variantNote": "thinking level not stated"
+        }
+      ]
+    },
+    {
+      "providerId": "mistral",
+      "modelId": "mistral-large-4-0",
+      "notes": "No GDPval/AA-LCR shown for Large 4 on AA. Medium variant has no index.",
+      "scores": [
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA Intelligence Index v5.1",
+          "value": 24,
+          "rank": 32,
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "excerpt": "Mistral Large 4 High | 24",
+          "variantNote": "Mistral Large 4 (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 4.1",
+          "value": "24.7%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/mistral-large-4",
+          "excerpt": "Terminal-Bench 4.1 (24.7%)",
+          "variantNote": "Mistral Large 4 (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "FrontierCode-AA 2.0",
+          "value": "15.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/mistral-large-4",
+          "excerpt": "FrontierCode-AA 2.0 (15.0%)",
+          "variantNote": "Mistral Large 4 (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Accuracy",
+          "value": "26.00%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/mistral-large-4",
+          "excerpt": "AA-Omniscience v1.1 Accuracy (26.00%)",
+          "variantNote": "Mistral Large 4 (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": "71.80%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/mistral-large-4",
+          "excerpt": "AA-Omniscience v1.1 Non-Hallucination Rate (71.80%)",
+          "variantNote": "Mistral Large 4 (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AutomationBench-AA",
+          "value": "58.8%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/mistral-large-4",
+          "excerpt": "AutomationBench-AA (58.8%)",
+          "variantNote": "Mistral Large 4 (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "HLE-Diamond",
+          "value": "17.3%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/mistral-large-4",
+          "excerpt": "HLE-Diamond (17.3%)",
+          "variantNote": "Mistral Large 4 (High)"
+        }
+      ]
+    },
+    {
+      "providerId": "mistral",
+      "modelId": "mistral-small-2603",
+      "notes": "AA evals are for the Reasoning variant; the Non-reasoning variant (likely closer to a no-reasoning API call) has no AA evals. Provider page reports AA LCR 0.72 (reasoning), which conflicts with AA's own 49.7% (different snapshot/version).",
+      "scores": [
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 4.1",
+          "value": "0.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/mistral-small-4",
+          "excerpt": "Terminal-Bench 4.1 (0.0%)",
+          "variantNote": "Mistral Small 4 (Reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 2.1",
+          "value": "21.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/mistral-small-4",
+          "excerpt": "Terminal-Bench 2.1 (21.0%)",
+          "variantNote": "Mistral Small 4 (Reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "FrontierCode-AA 2.0",
+          "value": "0.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/mistral-small-4",
+          "excerpt": "FrontierCode-AA 2.0 (0.0%)",
+          "variantNote": "Mistral Small 4 (Reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "SciCode",
+          "value": "38.8%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/mistral-small-4",
+          "excerpt": "SciCode (38.8%)",
+          "variantNote": "Mistral Small 4 (Reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-LCR v1.1",
+          "value": "49.7%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/mistral-small-4",
+          "excerpt": "AA-LCR v1.1 (49.7%)",
+          "variantNote": "Mistral Small 4 (Reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Accuracy",
+          "value": "21.37%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/mistral-small-4",
+          "excerpt": "AA-Omniscience v1.1 Accuracy (21.37%)",
+          "variantNote": "Mistral Small 4 (Reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": "33.45%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/mistral-small-4",
+          "excerpt": "AA-Omniscience v1.1 Non-Hallucination Rate (33.45%)",
+          "variantNote": "Mistral Small 4 (Reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AutomationBench-AA",
+          "value": "0.6%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/mistral-small-4",
+          "excerpt": "AutomationBench-AA (0.6%)",
+          "variantNote": "Mistral Small 4 (Reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GDPval-AA v2.1 (Elo)",
+          "value": "372",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/mistral-small-4",
+          "excerpt": "GDPval-AA v2.1 (372)",
+          "variantNote": "Mistral Small 4 (Reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "IFBench",
+          "value": "48.2%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/mistral-small-4",
+          "excerpt": "IFBench (48.2%)",
+          "variantNote": "Mistral Small 4 (Reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "𝜏²-Bench Telecom",
+          "value": "41.2%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/mistral-small-4",
+          "excerpt": "𝜏²-Bench Telecom (41.2%)",
+          "variantNote": "Mistral Small 4 (Reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "𝜏³-Banking",
+          "value": "4.9%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/mistral-small-4",
+          "excerpt": "𝜏³-Banking (4.9%)",
+          "variantNote": "Mistral Small 4 (Reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "HLE-Diamond",
+          "value": "4.4%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/mistral-small-4",
+          "excerpt": "HLE-Diamond (4.4%)",
+          "variantNote": "Mistral Small 4 (Reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GPQA Diamond",
+          "value": "76.9%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/mistral-small-4",
+          "excerpt": "GPQA Diamond (76.9%)",
+          "variantNote": "Mistral Small 4 (Reasoning)"
+        },
+        {
+          "sourceId": "provider-mistral-small-4",
+          "metric": "AA LCR (provider-reported)",
+          "value": 0.72,
+          "rank": null,
+          "url": "https://mistral.ai/news/mistral-small-4/",
+          "excerpt": "Mistral Small 4 with reasoning scored 0.72 using about 1.6K characters of output",
+          "variantNote": "reasoning mode; conflicts with AA page value 49.7%"
+        }
+      ]
+    },
+    {
+      "providerId": "mistral",
+      "modelId": "ministral-3b-2512",
+      "notes": "No Arena presence. No provider benchmark page fetched.",
+      "scores": [
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 4.1",
+          "value": "0.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/ministral-3-3b",
+          "excerpt": "Terminal-Bench 4.1 (0.0%)",
+          "variantNote": "Ministral 3 3B (non-reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 2.1",
+          "value": "0.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/ministral-3-3b",
+          "excerpt": "Terminal-Bench 2.1 (0.0%)",
+          "variantNote": "Ministral 3 3B (non-reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "SciCode",
+          "value": "15.3%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/ministral-3-3b",
+          "excerpt": "SciCode (15.3%)",
+          "variantNote": "Ministral 3 3B (non-reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "LiveCodeBench",
+          "value": "24.7%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/ministral-3-3b",
+          "excerpt": "LiveCodeBench (24.7%)",
+          "variantNote": "Ministral 3 3B (non-reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-LCR v1.1",
+          "value": "17.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/ministral-3-3b",
+          "excerpt": "AA-LCR v1.1 (17.0%)",
+          "variantNote": "Ministral 3 3B (non-reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GDPval-AA v2.1 (Elo)",
+          "value": "39",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/ministral-3-3b",
+          "excerpt": "GDPval-AA v2.1 (39)",
+          "variantNote": "Ministral 3 3B (non-reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "IFBench",
+          "value": "26.8%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/ministral-3-3b",
+          "excerpt": "IFBench (26.8%)",
+          "variantNote": "Ministral 3 3B (non-reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "𝜏²-Bench Telecom",
+          "value": "24.9%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/ministral-3-3b",
+          "excerpt": "𝜏²-Bench Telecom (24.9%)",
+          "variantNote": "Ministral 3 3B (non-reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "𝜏³-Banking",
+          "value": "4.7%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/ministral-3-3b",
+          "excerpt": "𝜏³-Banking (4.7%)",
+          "variantNote": "Ministral 3 3B (non-reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "HLE-Diamond",
+          "value": "5.1%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/ministral-3-3b",
+          "excerpt": "HLE-Diamond (5.1%)",
+          "variantNote": "Ministral 3 3B (non-reasoning)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GPQA Diamond",
+          "value": "35.8%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/ministral-3-3b",
+          "excerpt": "GPQA Diamond (35.8%)",
+          "variantNote": "Ministral 3 3B (non-reasoning)"
+        }
+      ]
+    },
+    {
+      "providerId": "deepseek",
+      "modelId": "deepseek-v4-pro",
+      "notes": "AA shows Intelligence Index '-' for Max/High/Non-reasoning. Provider release note (api-docs.deepseek.com/news/news260813, 2026/08/13) has benchmarks only as an image; not extractable.",
+      "scores": [
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 4.1",
+          "value": "14.1%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "excerpt": "Terminal-Bench 4.1 (14.1%)",
+          "variantNote": "DeepSeek V4 Pro 0813 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 2.1",
+          "value": "78.7%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "excerpt": "Terminal-Bench 2.1 (78.7%)",
+          "variantNote": "DeepSeek V4 Pro 0813 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "FrontierCode-AA 2.0",
+          "value": "17.1%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "excerpt": "FrontierCode-AA 2.0 (17.1%)",
+          "variantNote": "DeepSeek V4 Pro 0813 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "SciCode",
+          "value": "51.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "excerpt": "SciCode (51.0%)",
+          "variantNote": "DeepSeek V4 Pro 0813 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-LCR v1.1",
+          "value": "80.3%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "excerpt": "AA-LCR v1.1 (80.3%)",
+          "variantNote": "DeepSeek V4 Pro 0813 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Accuracy",
+          "value": "45.20%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "excerpt": "AA-Omniscience v1.1 Accuracy (45.20%)",
+          "variantNote": "DeepSeek V4 Pro 0813 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": "5.90%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "excerpt": "AA-Omniscience v1.1 Non-Hallucination Rate (5.90%)",
+          "variantNote": "DeepSeek V4 Pro 0813 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AutomationBench-AA",
+          "value": "52.7%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "excerpt": "AutomationBench-AA (52.7%)",
+          "variantNote": "DeepSeek V4 Pro 0813 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GDPval-AA v2.1 (Elo)",
+          "value": "1459",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "excerpt": "GDPval-AA v2.1 (1459)",
+          "variantNote": "DeepSeek V4 Pro 0813 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "𝜏³-Banking",
+          "value": "39.6%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "excerpt": "𝜏³-Banking (39.6%)",
+          "variantNote": "DeepSeek V4 Pro 0813 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "HLE-Diamond",
+          "value": "19.5%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "excerpt": "HLE-Diamond (19.5%)",
+          "variantNote": "DeepSeek V4 Pro 0813 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GPQA Diamond",
+          "value": "92.8%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "excerpt": "GPQA Diamond (92.8%)",
+          "variantNote": "DeepSeek V4 Pro 0813 (Max)"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (overall)",
+          "value": 1458,
+          "rank": null,
+          "url": "https://arena.ai/leaderboard/text",
+          "excerpt": "8. DeepSeek-V4-Pro 1,458 $0.01",
+          "variantNote": "Rank 8 is in the Pareto-frontier (price) view, not the overall board; variant unspecified"
+        }
+      ]
+    },
+    {
+      "providerId": "deepseek",
+      "modelId": "deepseek-flash",
+      "notes": "AA: Max 38, High 36. Mapping of API id 'deepseek-flash' to V4.1 Flash 1214 assumed per task brief; Arena lists both V4-Flash and V4.1-Flash variants.",
+      "scores": [
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA Intelligence Index v5.1",
+          "value": 38,
+          "rank": 16,
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "excerpt": "DeepSeek V4.1 Flash 1214 Max | 38",
+          "variantNote": "DeepSeek V4.1 Flash 1214 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 4.1",
+          "value": "53.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "excerpt": "Terminal-Bench 4.1 (53.0%)",
+          "variantNote": "DeepSeek V4.1 Flash 1214 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "FrontierCode-AA 2.0",
+          "value": "28.4%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "excerpt": "FrontierCode-AA 2.0 (28.4%)",
+          "variantNote": "DeepSeek V4.1 Flash 1214 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Accuracy",
+          "value": "38.77%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "excerpt": "AA-Omniscience v1.1 Accuracy (38.77%)",
+          "variantNote": "DeepSeek V4.1 Flash 1214 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": "35.82%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "excerpt": "AA-Omniscience v1.1 Non-Hallucination Rate (35.82%)",
+          "variantNote": "DeepSeek V4.1 Flash 1214 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AutomationBench-AA",
+          "value": "75.8%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "excerpt": "AutomationBench-AA (75.8%)",
+          "variantNote": "DeepSeek V4.1 Flash 1214 (Max)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "HLE-Diamond",
+          "value": "33.1%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "excerpt": "HLE-Diamond (33.1%)",
+          "variantNote": "DeepSeek V4.1 Flash 1214 (Max)"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (overall)",
+          "value": 1436,
+          "rank": null,
+          "url": "https://arena.ai/leaderboard/text",
+          "excerpt": "10. DeepSeek-V4-Flash 1,436 $0.01",
+          "variantNote": "This is DeepSeek-V4-Flash (not V4.1); rank 10 is Pareto-frontier view"
+        },
+        {
+          "sourceId": "lmarena-webdev",
+          "metric": "Arena WebDev Elo",
+          "value": 1710,
+          "rank": null,
+          "url": "https://arena.ai/leaderboard/webdev",
+          "excerpt": "DeepSeek-V4.1-Flash-20261214 (Max) 1,710",
+          "variantNote": "V4.1 Flash 20261214 Max; frontier-list rank 8, not overall rank"
+        }
+      ]
+    },
+    {
+      "providerId": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "notes": "AA evals are for High reasoning; leaderboard lists 'gpt-oss-120b Low' without index. Groq hosting may differ from AA's reference provider. Absent from Arena text/webdev pages.",
+      "scores": [
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 4.1",
+          "value": "0.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "excerpt": "Terminal-Bench 4.1 (0.0%)",
+          "variantNote": "gpt-oss-120b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 2.1",
+          "value": "26.2%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "excerpt": "Terminal-Bench 2.1 (26.2%)",
+          "variantNote": "gpt-oss-120b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "FrontierCode-AA 2.0",
+          "value": "0.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "excerpt": "FrontierCode-AA 2.0 (0.0%)",
+          "variantNote": "gpt-oss-120b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "SciCode",
+          "value": "34.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "excerpt": "SciCode (34.0%)",
+          "variantNote": "gpt-oss-120b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "LiveCodeBench",
+          "value": "87.8%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "excerpt": "LiveCodeBench (87.8%)",
+          "variantNote": "gpt-oss-120b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-LCR v1.1",
+          "value": "52.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "excerpt": "AA-LCR v1.1 (52.0%)",
+          "variantNote": "gpt-oss-120b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Accuracy",
+          "value": "21.67%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "excerpt": "AA-Omniscience v1.1 Accuracy (21.67%)",
+          "variantNote": "gpt-oss-120b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": "13.06%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "excerpt": "AA-Omniscience v1.1 Non-Hallucination Rate (13.06%)",
+          "variantNote": "gpt-oss-120b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AutomationBench-AA",
+          "value": "0.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "excerpt": "AutomationBench-AA (0.0%)",
+          "variantNote": "gpt-oss-120b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GDPval-AA v2.1 (Elo)",
+          "value": "618",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "excerpt": "GDPval-AA v2.1 (618)",
+          "variantNote": "gpt-oss-120b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "IFBench",
+          "value": "69.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "excerpt": "IFBench (69.0%)",
+          "variantNote": "gpt-oss-120b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "𝜏²-Bench Telecom",
+          "value": "65.8%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "excerpt": "𝜏²-Bench Telecom (65.8%)",
+          "variantNote": "gpt-oss-120b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "𝜏³-Banking",
+          "value": "12.8%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "excerpt": "𝜏³-Banking (12.8%)",
+          "variantNote": "gpt-oss-120b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "HLE-Diamond",
+          "value": "3.8%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "excerpt": "HLE-Diamond (3.8%)",
+          "variantNote": "gpt-oss-120b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GPQA Diamond",
+          "value": "78.2%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "excerpt": "GPQA Diamond (78.2%)",
+          "variantNote": "gpt-oss-120b (High)"
+        }
+      ]
+    },
+    {
+      "providerId": "groq",
+      "modelId": "qwen/qwen3.8-27b",
+      "notes": "AA marks Qwen3.8 27B as deprecated (suggests Qwen4 35B A3B). Not on AA leaderboard table.",
+      "scores": [
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 4.1",
+          "value": "5.6%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+          "excerpt": "Terminal-Bench 4.1 (5.6%)",
+          "variantNote": "Qwen3.8 27B (Xhigh, default)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 2.1",
+          "value": "79.8%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+          "excerpt": "Terminal-Bench 2.1 (79.8%)",
+          "variantNote": "Qwen3.8 27B (Xhigh, default)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "FrontierCode-AA 2.0",
+          "value": "14.9%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+          "excerpt": "FrontierCode-AA 2.0 (14.9%)",
+          "variantNote": "Qwen3.8 27B (Xhigh, default)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "SciCode",
+          "value": "46.6%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+          "excerpt": "SciCode (46.6%)",
+          "variantNote": "Qwen3.8 27B (Xhigh, default)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-LCR v1.1",
+          "value": "82.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+          "excerpt": "AA-LCR v1.1 (82.0%)",
+          "variantNote": "Qwen3.8 27B (Xhigh, default)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Accuracy",
+          "value": "17.30%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+          "excerpt": "AA-Omniscience v1.1 Accuracy (17.30%)",
+          "variantNote": "Qwen3.8 27B (Xhigh, default)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-Omniscience v1.1 Non-Hallucination Rate",
+          "value": "71.38%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+          "excerpt": "AA-Omniscience v1.1 Non-Hallucination Rate (71.38%)",
+          "variantNote": "Qwen3.8 27B (Xhigh, default)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GDPval-AA v2.1 (Elo)",
+          "value": "1430",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+          "excerpt": "GDPval-AA v2.1 (1430)",
+          "variantNote": "Qwen3.8 27B (Xhigh, default)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "𝜏³-Banking",
+          "value": "48.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+          "excerpt": "𝜏³-Banking (48.0%)",
+          "variantNote": "Qwen3.8 27B (Xhigh, default)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "HLE-Diamond",
+          "value": "15.3%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+          "excerpt": "HLE-Diamond (15.3%)",
+          "variantNote": "Qwen3.8 27B (Xhigh, default)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GPQA Diamond",
+          "value": "90.5%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+          "excerpt": "GPQA Diamond (90.5%)",
+          "variantNote": "Qwen3.8 27B (Xhigh, default)"
+        },
+        {
+          "sourceId": "lmarena-text",
+          "metric": "Arena text Elo (overall)",
+          "value": 1435,
+          "rank": 117,
+          "url": "https://arena.ai/leaderboard/text",
+          "excerpt": "Qwen3.8-27B is listed at #117 with a rating of 1,435",
+          "variantNote": "variant unspecified"
+        }
+      ]
+    },
+    {
+      "providerId": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "notes": "AA evals for High reasoning. No AA-Omniscience/AutomationBench/FrontierCode-AA 2.0. Absent from Arena.",
+      "scores": [
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 4.1",
+          "value": "0.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-20b",
+          "excerpt": "Terminal-Bench 4.1 (0.0%)",
+          "variantNote": "gpt-oss-20b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "Terminal-Bench 2.1",
+          "value": "13.9%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-20b",
+          "excerpt": "Terminal-Bench 2.1 (13.9%)",
+          "variantNote": "gpt-oss-20b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "SciCode",
+          "value": "38.9%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-20b",
+          "excerpt": "SciCode (38.9%)",
+          "variantNote": "gpt-oss-20b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "LiveCodeBench",
+          "value": "77.7%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-20b",
+          "excerpt": "LiveCodeBench (77.7%)",
+          "variantNote": "gpt-oss-20b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "AA-LCR v1.1",
+          "value": "34.7%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-20b",
+          "excerpt": "AA-LCR v1.1 (34.7%)",
+          "variantNote": "gpt-oss-20b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GDPval-AA v2.1 (Elo)",
+          "value": "350",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-20b",
+          "excerpt": "GDPval-AA v2.1 (350)",
+          "variantNote": "gpt-oss-20b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "IFBench",
+          "value": "65.1%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-20b",
+          "excerpt": "IFBench (65.1%)",
+          "variantNote": "gpt-oss-20b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "𝜏²-Bench Telecom",
+          "value": "60.2%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-20b",
+          "excerpt": "𝜏²-Bench Telecom (60.2%)",
+          "variantNote": "gpt-oss-20b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "𝜏³-Banking",
+          "value": "7.0%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-20b",
+          "excerpt": "𝜏³-Banking (7.0%)",
+          "variantNote": "gpt-oss-20b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "HLE-Diamond",
+          "value": "4.8%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-20b",
+          "excerpt": "HLE-Diamond (4.8%)",
+          "variantNote": "gpt-oss-20b (High)"
+        },
+        {
+          "sourceId": "artificial-analysis",
+          "metric": "GPQA Diamond",
+          "value": "68.8%",
+          "rank": null,
+          "url": "https://artificialanalysis.ai/models/gpt-oss-20b",
+          "excerpt": "GPQA Diamond (68.8%)",
+          "variantNote": "gpt-oss-20b (High)"
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "docs:pricing": "node scripts/generate-pricing-sources.mjs && prettier --write PRICING_SOURCES.md"
+    "docs:pricing": "node scripts/generate-pricing-sources.mjs && prettier --write PRICING_SOURCES.md",
+    "docs:tiers": "node scripts/build-model-tiers.mjs && prettier --write MODEL_TIERS.md data/model-tiers.json"
   },
   "dependencies": {
     "clsx": "^2.1.1",

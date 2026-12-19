@@ -1,0 +1,1815 @@
+{
+  "checkedAt": "2026-12-19",
+  "placements": [
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.3-astra",
+      "taskType": "chat",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://arena.ai/leaderboard/text",
+          "type": "leaderboard",
+          "detail": "Arena text Elo (overall): 1550 (rank 1)"
+        },
+        {
+          "url": "https://arena.ai/leaderboard/text",
+          "type": "leaderboard",
+          "detail": "Arena text Elo (overall): 1550 (rank 1)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: Arena text Elo ≥ 1500 and in the top 10, or AA Intelligence Index ≥ 55."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.3-astra",
+      "taskType": "classification",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://arena.ai/leaderboard/text/instruction-following",
+          "type": "leaderboard",
+          "detail": "Arena text Elo (Instruction Following category): 1529 (rank 2)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: Arena Instruction Following rank ≤ 10, or AA Intelligence Index ≥ 50."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.3-astra",
+      "taskType": "summarization",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 61 (rank 2)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 75 with non-hallucination ≥ 40; or AA Intelligence Index ≥ 45 with non-hallucination ≥ 40; or Intelligence Index ≥ 55; or non-hallucination ≥ 70 with Intelligence Index ≥ 20 or AA-LCR ≥ 45."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.3-astra",
+      "taskType": "code",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+          "type": "benchmark",
+          "detail": "FrontierCode-AA 2.0: 48.1%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+          "type": "benchmark",
+          "detail": "Terminal-Bench 4.1: 63.6%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: FrontierCode-AA 2.0 ≥ 40 and Terminal-Bench 4.1 ≥ 55."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.3-astra",
+      "taskType": "rag",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 61 (rank 2)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 75 with non-hallucination ≥ 40; or AA Intelligence Index ≥ 45 with non-hallucination ≥ 40; or Intelligence Index ≥ 55; or non-hallucination ≥ 70 with Intelligence Index ≥ 20 or AA-LCR ≥ 45."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.3-astra",
+      "taskType": "agentic",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+          "type": "benchmark",
+          "detail": "AutomationBench-AA: 84.5%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+          "type": "benchmark",
+          "detail": "Terminal-Bench 4.1: 63.6%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AutomationBench-AA ≥ 75 and Terminal-Bench 4.1 ≥ 55."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.2-sol",
+      "taskType": "chat",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 54 (rank 7)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 35, or Arena text Elo ≥ 1430."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.2-sol",
+      "taskType": "classification",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 54 (rank 7)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: Arena Instruction Following rank ≤ 10, or AA Intelligence Index ≥ 50."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.2-sol",
+      "taskType": "summarization",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 54 (rank 7)"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 44.57%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 75 with non-hallucination ≥ 40; or AA Intelligence Index ≥ 45 with non-hallucination ≥ 40; or Intelligence Index ≥ 55; or non-hallucination ≥ 70 with Intelligence Index ≥ 20 or AA-LCR ≥ 45."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.2-sol",
+      "taskType": "code",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+          "type": "benchmark",
+          "detail": "FrontierCode-AA 2.0: 44.4%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+          "type": "benchmark",
+          "detail": "Terminal-Bench 4.1: 60.1%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: FrontierCode-AA 2.0 ≥ 40 and Terminal-Bench 4.1 ≥ 55."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.2-sol",
+      "taskType": "rag",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 54 (rank 7)"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 44.57%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 75 with non-hallucination ≥ 40; or AA Intelligence Index ≥ 45 with non-hallucination ≥ 40; or Intelligence Index ≥ 55; or non-hallucination ≥ 70 with Intelligence Index ≥ 20 or AA-LCR ≥ 45."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.2-sol",
+      "taskType": "agentic",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+          "type": "benchmark",
+          "detail": "AutomationBench-AA: 68.9%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AutomationBench-AA ≥ 60, or Terminal-Bench 4.1 ≥ 50, or τ³-Banking ≥ 35, or Terminal-Bench 2.1 ≥ 75."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.1-terra",
+      "taskType": "chat",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 47 (rank 10)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 35, or Arena text Elo ≥ 1430."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.1-terra",
+      "taskType": "classification",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 47 (rank 10)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 30, or IFBench ≥ 60, or GPQA Diamond ≥ 80."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.1-terra",
+      "taskType": "summarization",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 82.7%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 65.50%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 47 (rank 10)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 82 and non-hallucination ≥ 40 and AA Intelligence Index ≥ 45; or, with no AA-LCR score, Intelligence Index ≥ 55 and non-hallucination ≥ 80."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.1-terra",
+      "taskType": "code",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+          "type": "benchmark",
+          "detail": "FrontierCode-AA 2.0: 42.1%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+          "type": "benchmark",
+          "detail": "Terminal-Bench 4.1: 56.6%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: FrontierCode-AA 2.0 ≥ 40 and Terminal-Bench 4.1 ≥ 55."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.1-terra",
+      "taskType": "rag",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 82.7%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 65.50%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 47 (rank 10)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 82 and non-hallucination ≥ 40 and AA Intelligence Index ≥ 45; or, with no AA-LCR score, Intelligence Index ≥ 55 and non-hallucination ≥ 80."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.1-terra",
+      "taskType": "agentic",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+          "type": "benchmark",
+          "detail": "AutomationBench-AA: 64.0%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AutomationBench-AA ≥ 60, or Terminal-Bench 4.1 ≥ 50, or τ³-Banking ≥ 35, or Terminal-Bench 2.1 ≥ 75."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6-luna",
+      "taskType": "chat",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 24 (rank 33)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 20, or GPQA Diamond ≥ 70, or IFBench ≥ 45, or GDPval-AA ≥ 1400."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6-luna",
+      "taskType": "classification",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 24 (rank 33)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: IFBench ≥ 45, or AA Intelligence Index ≥ 20, or GPQA Diamond ≥ 70."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6-luna",
+      "taskType": "summarization",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-6-luna",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 83.3%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 45, or non-hallucination ≥ 60, or AA Intelligence Index ≥ 30."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6-luna",
+      "taskType": "code",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-6-luna",
+          "type": "benchmark",
+          "detail": "FrontierCode-AA 2.0: 25.2%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: FrontierCode-AA 2.0 ≥ 25, or Terminal-Bench 4.1 ≥ 45, or Terminal-Bench 2.1 ≥ 75."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6-luna",
+      "taskType": "rag",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-6-luna",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 83.3%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 45, or non-hallucination ≥ 60, or AA Intelligence Index ≥ 30."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6-luna",
+      "taskType": "agentic",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-6-luna",
+          "type": "benchmark",
+          "detail": "AutomationBench-AA: 45.9%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AutomationBench-AA ≥ 30, or τ²-Bench Telecom ≥ 50."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-fable-5-2",
+      "taskType": "chat",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://arena.ai/leaderboard/text",
+          "type": "leaderboard",
+          "detail": "Arena text Elo (overall): 1507 (rank 6)"
+        },
+        {
+          "url": "https://arena.ai/leaderboard/text",
+          "type": "leaderboard",
+          "detail": "Arena text Elo (overall): 1507 (rank 6)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: Arena text Elo ≥ 1500 and in the top 10, or AA Intelligence Index ≥ 55."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-fable-5-2",
+      "taskType": "classification",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://arena.ai/leaderboard/text/instruction-following",
+          "type": "leaderboard",
+          "detail": "Arena text Elo (Instruction Following category): 1501 (rank 9)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: Arena Instruction Following rank ≤ 10, or AA Intelligence Index ≥ 50."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-fable-5-2",
+      "taskType": "summarization",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 83.3%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 40.73%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 62 (rank 1)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 82 and non-hallucination ≥ 40 and AA Intelligence Index ≥ 45; or, with no AA-LCR score, Intelligence Index ≥ 55 and non-hallucination ≥ 80."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-fable-5-2",
+      "taskType": "code",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+          "type": "benchmark",
+          "detail": "FrontierCode-AA 2.0: 48.8%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+          "type": "benchmark",
+          "detail": "Terminal-Bench 4.1: 61.6%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: FrontierCode-AA 2.0 ≥ 40 and Terminal-Bench 4.1 ≥ 55."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-fable-5-2",
+      "taskType": "rag",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 83.3%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 40.73%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 62 (rank 1)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 82 and non-hallucination ≥ 40 and AA Intelligence Index ≥ 45; or, with no AA-LCR score, Intelligence Index ≥ 55 and non-hallucination ≥ 80."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-fable-5-2",
+      "taskType": "agentic",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+          "type": "benchmark",
+          "detail": "AutomationBench-AA: 81.3%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+          "type": "benchmark",
+          "detail": "Terminal-Bench 4.1: 61.6%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AutomationBench-AA ≥ 75 and Terminal-Bench 4.1 ≥ 55."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-opus-5-5",
+      "taskType": "chat",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://arena.ai/leaderboard/text",
+          "type": "leaderboard",
+          "detail": "Arena text Elo (overall): 1504 (rank 8)"
+        },
+        {
+          "url": "https://arena.ai/leaderboard/text",
+          "type": "leaderboard",
+          "detail": "Arena text Elo (overall): 1504 (rank 8)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: Arena text Elo ≥ 1500 and in the top 10, or AA Intelligence Index ≥ 55."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-opus-5-5",
+      "taskType": "classification",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://arena.ai/leaderboard/text/instruction-following",
+          "type": "leaderboard",
+          "detail": "Arena text Elo (Instruction Following category): 1512 (rank 5)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: Arena Instruction Following rank ≤ 10, or AA Intelligence Index ≥ 50."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-opus-5-5",
+      "taskType": "summarization",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 84.7%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 49.66%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 55 (rank 4)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 82 and non-hallucination ≥ 40 and AA Intelligence Index ≥ 45; or, with no AA-LCR score, Intelligence Index ≥ 55 and non-hallucination ≥ 80."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-opus-5-5",
+      "taskType": "code",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "type": "benchmark",
+          "detail": "FrontierCode-AA 2.0: 46.9%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "type": "benchmark",
+          "detail": "Terminal-Bench 4.1: 59.1%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: FrontierCode-AA 2.0 ≥ 40 and Terminal-Bench 4.1 ≥ 55."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-opus-5-5",
+      "taskType": "rag",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 84.7%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 49.66%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 55 (rank 4)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 82 and non-hallucination ≥ 40 and AA Intelligence Index ≥ 45; or, with no AA-LCR score, Intelligence Index ≥ 55 and non-hallucination ≥ 80."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-opus-5-5",
+      "taskType": "agentic",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+          "type": "benchmark",
+          "detail": "AutomationBench-AA: 64.7%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AutomationBench-AA ≥ 60, or Terminal-Bench 4.1 ≥ 50, or τ³-Banking ≥ 35, or Terminal-Bench 2.1 ≥ 75."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-sonnet-5-5",
+      "taskType": "chat",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 52 (rank 8)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 35, or Arena text Elo ≥ 1430."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-sonnet-5-5",
+      "taskType": "classification",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 52 (rank 8)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: Arena Instruction Following rank ≤ 10, or AA Intelligence Index ≥ 50."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-sonnet-5-5",
+      "taskType": "summarization",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 82.7%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 56.73%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 52 (rank 8)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 82 and non-hallucination ≥ 40 and AA Intelligence Index ≥ 45; or, with no AA-LCR score, Intelligence Index ≥ 55 and non-hallucination ≥ 80."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-sonnet-5-5",
+      "taskType": "code",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "type": "benchmark",
+          "detail": "FrontierCode-AA 2.0: 41.9%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "type": "benchmark",
+          "detail": "Terminal-Bench 4.1: 65.2%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: FrontierCode-AA 2.0 ≥ 40 and Terminal-Bench 4.1 ≥ 55."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-sonnet-5-5",
+      "taskType": "rag",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 82.7%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 56.73%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 52 (rank 8)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 82 and non-hallucination ≥ 40 and AA Intelligence Index ≥ 45; or, with no AA-LCR score, Intelligence Index ≥ 55 and non-hallucination ≥ 80."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-sonnet-5-5",
+      "taskType": "agentic",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+          "type": "benchmark",
+          "detail": "AutomationBench-AA: 69.3%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AutomationBench-AA ≥ 60, or Terminal-Bench 4.1 ≥ 50, or τ³-Banking ≥ 35, or Terminal-Bench 2.1 ≥ 75."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-haiku-5-5",
+      "taskType": "chat",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 34 (rank 22)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 20, or GPQA Diamond ≥ 70, or IFBench ≥ 45, or GDPval-AA ≥ 1400."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-haiku-5-5",
+      "taskType": "classification",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 34 (rank 22)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 30, or IFBench ≥ 60, or GPQA Diamond ≥ 80."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-haiku-5-5",
+      "taskType": "summarization",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 82.7%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 65.77%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 75 with non-hallucination ≥ 40; or AA Intelligence Index ≥ 45 with non-hallucination ≥ 40; or Intelligence Index ≥ 55; or non-hallucination ≥ 70 with Intelligence Index ≥ 20 or AA-LCR ≥ 45."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-haiku-5-5",
+      "taskType": "code",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+          "type": "benchmark",
+          "detail": "FrontierCode-AA 2.0: 34.9%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: FrontierCode-AA 2.0 ≥ 25, or Terminal-Bench 4.1 ≥ 45, or Terminal-Bench 2.1 ≥ 75."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-haiku-5-5",
+      "taskType": "rag",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 82.7%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 65.77%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 75 with non-hallucination ≥ 40; or AA Intelligence Index ≥ 45 with non-hallucination ≥ 40; or Intelligence Index ≥ 55; or non-hallucination ≥ 70 with Intelligence Index ≥ 20 or AA-LCR ≥ 45."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-haiku-5-5",
+      "taskType": "agentic",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+          "type": "benchmark",
+          "detail": "AutomationBench-AA: 45.9%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AutomationBench-AA ≥ 30, or τ²-Bench Telecom ≥ 50."
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-4-carbon",
+      "taskType": "chat",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://arena.ai/leaderboard/text",
+          "type": "leaderboard",
+          "detail": "Arena text Elo (overall): 1527 (rank 2)"
+        },
+        {
+          "url": "https://arena.ai/leaderboard/text",
+          "type": "leaderboard",
+          "detail": "Arena text Elo (overall): 1527 (rank 2)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: Arena text Elo ≥ 1500 and in the top 10, or AA Intelligence Index ≥ 55."
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-4-carbon",
+      "taskType": "classification",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://arena.ai/leaderboard/text/instruction-following",
+          "type": "leaderboard",
+          "detail": "Arena text Elo (Instruction Following category): 1534 (rank 1)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: Arena Instruction Following rank ≤ 10, or AA Intelligence Index ≥ 50."
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-4-carbon",
+      "taskType": "summarization",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 55 (rank 5)"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 88.58%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 82 and non-hallucination ≥ 40 and AA Intelligence Index ≥ 45; or, with no AA-LCR score, Intelligence Index ≥ 55 and non-hallucination ≥ 80."
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-4-carbon",
+      "taskType": "code",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+          "type": "benchmark",
+          "detail": "FrontierCode-AA 2.0: 40.6%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+          "type": "benchmark",
+          "detail": "Terminal-Bench 4.1: 66.2%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: FrontierCode-AA 2.0 ≥ 40 and Terminal-Bench 4.1 ≥ 55."
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-4-carbon",
+      "taskType": "rag",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 55 (rank 5)"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 88.58%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 82 and non-hallucination ≥ 40 and AA Intelligence Index ≥ 45; or, with no AA-LCR score, Intelligence Index ≥ 55 and non-hallucination ≥ 80."
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-4-carbon",
+      "taskType": "agentic",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+          "type": "benchmark",
+          "detail": "AutomationBench-AA: 77.5%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+          "type": "benchmark",
+          "detail": "Terminal-Bench 4.1: 66.2%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AutomationBench-AA ≥ 75 and Terminal-Bench 4.1 ≥ 55."
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-4-neon",
+      "taskType": "chat",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://arena.ai/leaderboard/text",
+          "type": "leaderboard",
+          "detail": "Arena text Elo (overall): 1514 (rank 4)"
+        },
+        {
+          "url": "https://arena.ai/leaderboard/text",
+          "type": "leaderboard",
+          "detail": "Arena text Elo (overall): 1514 (rank 4)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: Arena text Elo ≥ 1500 and in the top 10, or AA Intelligence Index ≥ 55."
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-4-neon",
+      "taskType": "classification",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://arena.ai/leaderboard/text/instruction-following",
+          "type": "leaderboard",
+          "detail": "Arena text Elo (Instruction Following category): 1514 (rank 4)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: Arena Instruction Following rank ≤ 10, or AA Intelligence Index ≥ 50."
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-4-neon",
+      "taskType": "summarization",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 59 (rank 3)"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 85.58%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 82 and non-hallucination ≥ 40 and AA Intelligence Index ≥ 45; or, with no AA-LCR score, Intelligence Index ≥ 55 and non-hallucination ≥ 80."
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-4-neon",
+      "taskType": "code",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+          "type": "benchmark",
+          "detail": "FrontierCode-AA 2.0: 44.4%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+          "type": "benchmark",
+          "detail": "Terminal-Bench 4.1: 65.2%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: FrontierCode-AA 2.0 ≥ 40 and Terminal-Bench 4.1 ≥ 55."
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-4-neon",
+      "taskType": "rag",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 59 (rank 3)"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 85.58%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 82 and non-hallucination ≥ 40 and AA Intelligence Index ≥ 45; or, with no AA-LCR score, Intelligence Index ≥ 55 and non-hallucination ≥ 80."
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-4-neon",
+      "taskType": "agentic",
+      "tier": "frontier",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+          "type": "benchmark",
+          "detail": "AutomationBench-AA: 89.3%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+          "type": "benchmark",
+          "detail": "Terminal-Bench 4.1: 65.2%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AutomationBench-AA ≥ 75 and Terminal-Bench 4.1 ≥ 55."
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-3.5-flash-lite",
+      "taskType": "chat",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+          "type": "benchmark",
+          "detail": "GPQA Diamond: 83.8%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 20, or GPQA Diamond ≥ 70, or IFBench ≥ 45, or GDPval-AA ≥ 1400."
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-3.5-flash-lite",
+      "taskType": "classification",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+          "type": "benchmark",
+          "detail": "GPQA Diamond: 83.8%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 30, or IFBench ≥ 60, or GPQA Diamond ≥ 80."
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-3.5-flash-lite",
+      "taskType": "summarization",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 76.0%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 73.29%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 75 with non-hallucination ≥ 40; or AA Intelligence Index ≥ 45 with non-hallucination ≥ 40; or Intelligence Index ≥ 55; or non-hallucination ≥ 70 with Intelligence Index ≥ 20 or AA-LCR ≥ 45."
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-3.5-flash-lite",
+      "taskType": "code",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+          "type": "benchmark",
+          "detail": "FrontierCode-AA 2.0: 6.0%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: LiveCodeBench ≥ 70, FrontierCode-AA 2.0 > 0, SciCode ≥ 35, or a provider-published coding benchmark."
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-3.5-flash-lite",
+      "taskType": "rag",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 76.0%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 73.29%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 75 with non-hallucination ≥ 40; or AA Intelligence Index ≥ 45 with non-hallucination ≥ 40; or Intelligence Index ≥ 55; or non-hallucination ≥ 70 with Intelligence Index ≥ 20 or AA-LCR ≥ 45."
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-3.5-flash-lite",
+      "taskType": "agentic",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+          "type": "benchmark",
+          "detail": "AutomationBench-AA: 34.1%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AutomationBench-AA ≥ 30, or τ²-Bench Telecom ≥ 50."
+    },
+    {
+      "providerId": "mistral",
+      "modelId": "mistral-large-4-0",
+      "taskType": "chat",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 24 (rank 32)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 20, or GPQA Diamond ≥ 70, or IFBench ≥ 45, or GDPval-AA ≥ 1400."
+    },
+    {
+      "providerId": "mistral",
+      "modelId": "mistral-large-4-0",
+      "taskType": "classification",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 24 (rank 32)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: IFBench ≥ 45, or AA Intelligence Index ≥ 20, or GPQA Diamond ≥ 70."
+    },
+    {
+      "providerId": "mistral",
+      "modelId": "mistral-large-4-0",
+      "taskType": "summarization",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/mistral-large-4",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 71.80%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 24 (rank 32)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 75 with non-hallucination ≥ 40; or AA Intelligence Index ≥ 45 with non-hallucination ≥ 40; or Intelligence Index ≥ 55; or non-hallucination ≥ 70 with Intelligence Index ≥ 20 or AA-LCR ≥ 45."
+    },
+    {
+      "providerId": "mistral",
+      "modelId": "mistral-large-4-0",
+      "taskType": "code",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/mistral-large-4",
+          "type": "benchmark",
+          "detail": "FrontierCode-AA 2.0: 15.0%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: LiveCodeBench ≥ 70, FrontierCode-AA 2.0 > 0, SciCode ≥ 35, or a provider-published coding benchmark."
+    },
+    {
+      "providerId": "mistral",
+      "modelId": "mistral-large-4-0",
+      "taskType": "rag",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/mistral-large-4",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 71.80%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 24 (rank 32)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 75 with non-hallucination ≥ 40; or AA Intelligence Index ≥ 45 with non-hallucination ≥ 40; or Intelligence Index ≥ 55; or non-hallucination ≥ 70 with Intelligence Index ≥ 20 or AA-LCR ≥ 45."
+    },
+    {
+      "providerId": "mistral",
+      "modelId": "mistral-large-4-0",
+      "taskType": "agentic",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/mistral-large-4",
+          "type": "benchmark",
+          "detail": "AutomationBench-AA: 58.8%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AutomationBench-AA ≥ 30, or τ²-Bench Telecom ≥ 50."
+    },
+    {
+      "providerId": "mistral",
+      "modelId": "mistral-small-2603",
+      "taskType": "chat",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/mistral-small-4",
+          "type": "benchmark",
+          "detail": "GPQA Diamond: 76.9%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 20, or GPQA Diamond ≥ 70, or IFBench ≥ 45, or GDPval-AA ≥ 1400."
+    },
+    {
+      "providerId": "mistral",
+      "modelId": "mistral-small-2603",
+      "taskType": "classification",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/mistral-small-4",
+          "type": "benchmark",
+          "detail": "IFBench: 48.2%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: IFBench ≥ 45, or AA Intelligence Index ≥ 20, or GPQA Diamond ≥ 70."
+    },
+    {
+      "providerId": "mistral",
+      "modelId": "mistral-small-2603",
+      "taskType": "summarization",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/mistral-small-4",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 49.7%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 45, or non-hallucination ≥ 60, or AA Intelligence Index ≥ 30."
+    },
+    {
+      "providerId": "mistral",
+      "modelId": "mistral-small-2603",
+      "taskType": "code",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/mistral-small-4",
+          "type": "benchmark",
+          "detail": "SciCode: 38.8%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: LiveCodeBench ≥ 70, FrontierCode-AA 2.0 > 0, SciCode ≥ 35, or a provider-published coding benchmark."
+    },
+    {
+      "providerId": "mistral",
+      "modelId": "mistral-small-2603",
+      "taskType": "rag",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/mistral-small-4",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 49.7%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 45, or non-hallucination ≥ 60, or AA Intelligence Index ≥ 30."
+    },
+    {
+      "providerId": "deepseek",
+      "modelId": "deepseek-v4-pro",
+      "taskType": "chat",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://arena.ai/leaderboard/text",
+          "type": "leaderboard",
+          "detail": "Arena text Elo (overall): 1458"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 35, or Arena text Elo ≥ 1430."
+    },
+    {
+      "providerId": "deepseek",
+      "modelId": "deepseek-v4-pro",
+      "taskType": "classification",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "type": "benchmark",
+          "detail": "GPQA Diamond: 92.8%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 30, or IFBench ≥ 60, or GPQA Diamond ≥ 80."
+    },
+    {
+      "providerId": "deepseek",
+      "modelId": "deepseek-v4-pro",
+      "taskType": "summarization",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 80.3%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 45, or non-hallucination ≥ 60, or AA Intelligence Index ≥ 30."
+    },
+    {
+      "providerId": "deepseek",
+      "modelId": "deepseek-v4-pro",
+      "taskType": "code",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "type": "benchmark",
+          "detail": "Terminal-Bench 2.1: 78.7%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: FrontierCode-AA 2.0 ≥ 25, or Terminal-Bench 4.1 ≥ 45, or Terminal-Bench 2.1 ≥ 75."
+    },
+    {
+      "providerId": "deepseek",
+      "modelId": "deepseek-v4-pro",
+      "taskType": "rag",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 80.3%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 45, or non-hallucination ≥ 60, or AA Intelligence Index ≥ 30."
+    },
+    {
+      "providerId": "deepseek",
+      "modelId": "deepseek-v4-pro",
+      "taskType": "agentic",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+          "type": "benchmark",
+          "detail": "𝜏³-Banking: 39.6%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AutomationBench-AA ≥ 60, or Terminal-Bench 4.1 ≥ 50, or τ³-Banking ≥ 35, or Terminal-Bench 2.1 ≥ 75."
+    },
+    {
+      "providerId": "deepseek",
+      "modelId": "deepseek-flash",
+      "taskType": "chat",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 38 (rank 16)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 35, or Arena text Elo ≥ 1430."
+    },
+    {
+      "providerId": "deepseek",
+      "modelId": "deepseek-flash",
+      "taskType": "classification",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 38 (rank 16)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 30, or IFBench ≥ 60, or GPQA Diamond ≥ 80."
+    },
+    {
+      "providerId": "deepseek",
+      "modelId": "deepseek-flash",
+      "taskType": "summarization",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 38 (rank 16)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 45, or non-hallucination ≥ 60, or AA Intelligence Index ≥ 30."
+    },
+    {
+      "providerId": "deepseek",
+      "modelId": "deepseek-flash",
+      "taskType": "code",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "type": "benchmark",
+          "detail": "FrontierCode-AA 2.0: 28.4%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: FrontierCode-AA 2.0 ≥ 25, or Terminal-Bench 4.1 ≥ 45, or Terminal-Bench 2.1 ≥ 75."
+    },
+    {
+      "providerId": "deepseek",
+      "modelId": "deepseek-flash",
+      "taskType": "rag",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/leaderboards/models",
+          "type": "benchmark",
+          "detail": "AA Intelligence Index v5.1: 38 (rank 16)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 45, or non-hallucination ≥ 60, or AA Intelligence Index ≥ 30."
+    },
+    {
+      "providerId": "deepseek",
+      "modelId": "deepseek-flash",
+      "taskType": "agentic",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+          "type": "benchmark",
+          "detail": "AutomationBench-AA: 75.8%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AutomationBench-AA ≥ 60, or Terminal-Bench 4.1 ≥ 50, or τ³-Banking ≥ 35, or Terminal-Bench 2.1 ≥ 75."
+    },
+    {
+      "providerId": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "taskType": "chat",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "type": "benchmark",
+          "detail": "GPQA Diamond: 78.2%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 20, or GPQA Diamond ≥ 70, or IFBench ≥ 45, or GDPval-AA ≥ 1400."
+    },
+    {
+      "providerId": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "taskType": "classification",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "type": "benchmark",
+          "detail": "IFBench: 69.0%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 30, or IFBench ≥ 60, or GPQA Diamond ≥ 80."
+    },
+    {
+      "providerId": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "taskType": "summarization",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 52.0%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 45, or non-hallucination ≥ 60, or AA Intelligence Index ≥ 30."
+    },
+    {
+      "providerId": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "taskType": "code",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "type": "benchmark",
+          "detail": "LiveCodeBench: 87.8%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: LiveCodeBench ≥ 70, FrontierCode-AA 2.0 > 0, SciCode ≥ 35, or a provider-published coding benchmark."
+    },
+    {
+      "providerId": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "taskType": "rag",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 52.0%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 45, or non-hallucination ≥ 60, or AA Intelligence Index ≥ 30."
+    },
+    {
+      "providerId": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "taskType": "agentic",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-oss-120b",
+          "type": "benchmark",
+          "detail": "𝜏²-Bench Telecom: 65.8%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AutomationBench-AA ≥ 30, or τ²-Bench Telecom ≥ 50."
+    },
+    {
+      "providerId": "groq",
+      "modelId": "qwen/qwen3.8-27b",
+      "taskType": "chat",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://arena.ai/leaderboard/text",
+          "type": "leaderboard",
+          "detail": "Arena text Elo (overall): 1435 (rank 117)"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 35, or Arena text Elo ≥ 1430."
+    },
+    {
+      "providerId": "groq",
+      "modelId": "qwen/qwen3.8-27b",
+      "taskType": "classification",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+          "type": "benchmark",
+          "detail": "GPQA Diamond: 90.5%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 30, or IFBench ≥ 60, or GPQA Diamond ≥ 80."
+    },
+    {
+      "providerId": "groq",
+      "modelId": "qwen/qwen3.8-27b",
+      "taskType": "summarization",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 82.0%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 71.38%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 75 with non-hallucination ≥ 40; or AA Intelligence Index ≥ 45 with non-hallucination ≥ 40; or Intelligence Index ≥ 55; or non-hallucination ≥ 70 with Intelligence Index ≥ 20 or AA-LCR ≥ 45."
+    },
+    {
+      "providerId": "groq",
+      "modelId": "qwen/qwen3.8-27b",
+      "taskType": "code",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+          "type": "benchmark",
+          "detail": "Terminal-Bench 2.1: 79.8%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: FrontierCode-AA 2.0 ≥ 25, or Terminal-Bench 4.1 ≥ 45, or Terminal-Bench 2.1 ≥ 75."
+    },
+    {
+      "providerId": "groq",
+      "modelId": "qwen/qwen3.8-27b",
+      "taskType": "rag",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+          "type": "benchmark",
+          "detail": "AA-LCR v1.1: 82.0%"
+        },
+        {
+          "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+          "type": "benchmark",
+          "detail": "AA-Omniscience v1.1 Non-Hallucination Rate: 71.38%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA-LCR ≥ 75 with non-hallucination ≥ 40; or AA Intelligence Index ≥ 45 with non-hallucination ≥ 40; or Intelligence Index ≥ 55; or non-hallucination ≥ 70 with Intelligence Index ≥ 20 or AA-LCR ≥ 45."
+    },
+    {
+      "providerId": "groq",
+      "modelId": "qwen/qwen3.8-27b",
+      "taskType": "agentic",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+          "type": "benchmark",
+          "detail": "𝜏³-Banking: 48.0%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AutomationBench-AA ≥ 60, or Terminal-Bench 4.1 ≥ 50, or τ³-Banking ≥ 35, or Terminal-Bench 2.1 ≥ 75."
+    },
+    {
+      "providerId": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "taskType": "chat",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-oss-20b",
+          "type": "benchmark",
+          "detail": "IFBench: 65.1%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 20, or GPQA Diamond ≥ 70, or IFBench ≥ 45, or GDPval-AA ≥ 1400."
+    },
+    {
+      "providerId": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "taskType": "classification",
+      "tier": "strong",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-oss-20b",
+          "type": "benchmark",
+          "detail": "IFBench: 65.1%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AA Intelligence Index ≥ 30, or IFBench ≥ 60, or GPQA Diamond ≥ 80."
+    },
+    {
+      "providerId": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "taskType": "code",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-oss-20b",
+          "type": "benchmark",
+          "detail": "LiveCodeBench: 77.7%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: LiveCodeBench ≥ 70, FrontierCode-AA 2.0 > 0, SciCode ≥ 35, or a provider-published coding benchmark."
+    },
+    {
+      "providerId": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "taskType": "agentic",
+      "tier": "basic",
+      "evidence": [
+        {
+          "url": "https://artificialanalysis.ai/models/gpt-oss-20b",
+          "type": "benchmark",
+          "detail": "𝜏²-Bench Telecom: 60.2%"
+        }
+      ],
+      "checkedAt": "2026-12-19",
+      "judgmentNote": "Rule: AutomationBench-AA ≥ 30, or τ²-Bench Telecom ≥ 50."
+    }
+  ]
+}
