@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ResultsSummary } from "@/features/results/results-summary";
+import { ReportActions, type ShareState } from "@/features/results/report-actions";
+import { ResultsView, savingsBand, type LineInputs } from "@/features/results/results-view";
 import type { CatalogSummary } from "@/lib/catalog/summary";
 import type { WorkloadAnalysis } from "@/lib/cost-engine";
 import { LIMITS, type WorkloadLine } from "@/lib/domain/workload";
@@ -25,7 +26,7 @@ type SubmitState =
   | { status: "invalid"; count: number }
   | { status: "loading" }
   | { status: "error"; message: string }
-  | { status: "done"; analysis: WorkloadAnalysis };
+  | { status: "done"; analysis: WorkloadAnalysis; inputs: Record<string, LineInputs> };
 
 export type AnalyzeFn = (lines: WorkloadLine[]) => Promise<WorkloadAnalysis>;
 
@@ -44,6 +45,28 @@ export const analyzeViaApi: AnalyzeFn = async (lines) => {
   return body.analysis;
 };
 
+export type CreateReportFn = (lines: WorkloadLine[]) => Promise<ShareState>;
+
+/** Persists the report server-side (the server recomputes the numbers) and returns its link. */
+export const createReportViaApi: CreateReportFn = async (lines) => {
+  try {
+    const res = await fetch("/api/reports", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ lines }),
+    });
+    const body = (await res.json().catch(() => null)) as
+      { ok: true; slug: string; url: string } | { ok: false; message: string } | null;
+    if (body?.ok) return { status: "ready", slug: body.slug, url: body.url };
+    return {
+      status: "unavailable",
+      message: body && !body.ok ? body.message : "We couldn't create a share link right now.",
+    };
+  } catch {
+    return { status: "unavailable", message: "We couldn't create a share link right now." };
+  }
+};
+
 const noopSubscribe = () => () => {};
 const nullSnapshot = () => null;
 
@@ -52,11 +75,13 @@ export function WorkloadBuilder({
   analyze = analyzeViaApi,
   intakeEnabled = false,
   parseIntake = parseIntakeViaApi,
+  createReport = createReportViaApi,
 }: {
   catalog: CatalogSummary;
   analyze?: AnalyzeFn;
   intakeEnabled?: boolean;
   parseIntake?: ParseIntakeFn;
+  createReport?: CreateReportFn;
 }) {
   // The store only exists in the browser: the server can't read the saved draft,
   // and prerendering must not generate random ids. During server render and
@@ -71,7 +96,9 @@ export function WorkloadBuilder({
   );
   const [errors, setErrors] = useState<Record<string, LineErrors>>({});
   const [submitted, setSubmitted] = useState<SubmitState>({ status: "idle" });
+  const [share, setShare] = useState<ShareState>({ status: "saving" });
   const resultsRef = useRef<HTMLDivElement>(null);
+  const runRef = useRef(0);
 
   // Keep tabs in sync: another tab editing the draft updates this one.
   useEffect(() => {
@@ -134,9 +161,27 @@ export function WorkloadBuilder({
     setSubmitted({ status: "loading" });
     try {
       const analysis = await analyze(lines);
-      setSubmitted({ status: "done", analysis });
+      const inputs = Object.fromEntries(
+        lines.map((l) => [
+          l.id,
+          {
+            inputTokensPerRequest: l.inputTokensPerRequest,
+            outputTokensPerRequest: l.outputTokensPerRequest,
+            repeatedPrefixPercent: l.repeatedPrefixPercent,
+            batchEligiblePercent: l.batchEligiblePercent,
+          },
+        ]),
+      );
+      setShare({ status: "saving" });
+      setSubmitted({ status: "done", analysis, inputs });
       // Move focus to the results so screen-reader and keyboard users hear them.
       requestAnimationFrame(() => resultsRef.current?.focus());
+      // The share link is created in the background; results never wait for it.
+      // A newer calculation wins if an older link request resolves late.
+      const run = ++runRef.current;
+      void createReport(lines).then((next) => {
+        if (run === runRef.current) setShare(next);
+      });
     } catch (error) {
       setSubmitted({
         status: "error",
@@ -241,7 +286,11 @@ export function WorkloadBuilder({
 
         {submitted.status === "done" && (
           <div ref={resultsRef} tabIndex={-1} className="mt-4 outline-none">
-            <ResultsSummary analysis={submitted.analysis} />
+            <ResultsView
+              analysis={submitted.analysis}
+              inputs={submitted.inputs}
+              actions={<ReportActions share={share} band={savingsBand(submitted.analysis)} />}
+            />
           </div>
         )}
       </form>
