@@ -13,7 +13,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "docs:pricing": "node scripts/generate-pricing-sources.mjs && prettier --write PRICING_SOURCES.md",
-    "docs:tiers": "node scripts/build-model-tiers.mjs && prettier --write MODEL_TIERS.md data/model-tiers.json"
+    "docs:tiers": "node scripts/build-model-tiers.mjs && prettier --write MODEL_TIERS.md data/model-tiers.json",
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/db-migrate.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
