@@ -1,10 +1,10 @@
 # TESTS
 
-Run everything once: `npm test` (Vitest). Watch mode: `npm run test:watch`. Run one file: `npx vitest run tests/workloads/draft.test.ts`. CI runs `npm test` on every push to `main` and on pull requests.
+Run everything once: `npm test` (Vitest). Postgres integration tests (skipped without a database): `node --env-file=.env.production.local node_modules/vitest/vitest.mjs run tests/integration`. Watch mode: `npm run test:watch`. Run one file: `npx vitest run tests/workloads/draft.test.ts`. CI runs `npm test` on every push to `main` and on pull requests.
 
-Assignment minimum: 8 tests, of which ≥5 on the cost engine (including one proving levers are not double-counted) and ≥2 on validating LLM output. Cost engine: 21 tests in `tests/cost-engine/analyze.test.ts` (double counting: "prices caching on the replacement model, not on the model being replaced" and "reconciles every lever combination"). _The LLM-validation suite arrives in Phase 4._
+Assignment minimum: 8 tests, of which ≥5 on the cost engine (including one proving levers are not double-counted) and ≥2 on validating LLM output. Covered: **21 cost-engine tests** (no double counting: "prices caching on the replacement model, not on the model being replaced" and "reconciles every lever combination"), **8 LLM-output validation tests** (`tests/intake/normalize-intake.test.ts`) plus 10 intake-handler tests.
 
-**Total: 81 tests in 11 files, all passing.**
+**Total: 113 tests in 15 files.** 110 run with `npm test` and pass; the 3 Postgres integration tests run only with `DATABASE_URL` set and passed against the production Neon database on 2026-12-19.
 
 ## Domain schemas
 
@@ -36,27 +36,29 @@ Assignment minimum: 8 tests, of which ≥5 on the cost engine (including one pro
 
 ## Workload builder
 
-| File                                                    | Test                                                                  | What it covers                                                  |
-| ------------------------------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------- |
-| `tests/workloads/parse-quantity.test.ts`                | parses 8 formats ("40,000", "40k", "1.2M", …)                         | Friendly number entry                                           |
-|                                                         | rejects 7 malformed inputs ("", "-5", "1e3", …)                       | No silent misreads                                              |
-| `tests/workloads/draft.test.ts`                         | adds, duplicates (right after the source) and removes lines           | Reducer line management                                         |
-|                                                         | never removes the last remaining line                                 | Form never becomes empty                                        |
-|                                                         | caps the workload at 20 lines                                         | Abuse/size limit                                                |
-|                                                         | clears the model when the provider changes                            | No provider/model mismatch                                      |
-|                                                         | marks an AI-inferred field as user-confirmed once edited              | Inferred → user origin tracking                                 |
-|                                                         | converts a filled draft into a typed workload line                    | Draft → validated `WorkloadLine`                                |
-|                                                         | reports a message for each missing or invalid field                   | Field-level error messages                                      |
-|                                                         | rejects fractional request counts and models missing from the catalog | Catalog-aware validation                                        |
-| `tests/workloads/draft-store.test.ts`                   | persists every change and restores it in a new store                  | **Form state survives reloads**                                 |
-|                                                         | ignores corrupt or schema-invalid stored data and starts fresh        | Untrusted localStorage can't crash the page                     |
-|                                                         | keeps working in memory when storage throws                           | Private mode / quota errors                                     |
-|                                                         | notifies subscribers on change but not on no-op actions               | Store contract for `useSyncExternalStore`                       |
-| `tests/workloads/workload-builder.test.tsx` (happy-dom) | restores the draft after a remount (simulated page reload)            | End-to-end persistence through the real component               |
-|                                                         | shows field errors and focuses the first invalid field on submit      | Accessible error handling (`role=alert`, `aria-invalid`, focus) |
-|                                                         | calculates and shows the estimate for a fully filled workload         | Builder → real engine → results summary                         |
-|                                                         | keeps the inputs and shows a clear error when the calculation fails   | Failure path keeps the user's work                              |
-|                                                         | duplicates and removes a workload by its name                         | Accessible button names; last line can't be removed             |
+| File                                                    | Test                                                                  | What it covers                                                           |
+| ------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `tests/workloads/parse-quantity.test.ts`                | parses 8 formats ("40,000", "40k", "1.2M", …)                         | Friendly number entry                                                    |
+|                                                         | rejects 7 malformed inputs ("", "-5", "1e3", …)                       | No silent misreads                                                       |
+| `tests/workloads/draft.test.ts`                         | adds, duplicates (right after the source) and removes lines           | Reducer line management                                                  |
+|                                                         | never removes the last remaining line                                 | Form never becomes empty                                                 |
+|                                                         | caps the workload at 20 lines                                         | Abuse/size limit                                                         |
+|                                                         | clears the model when the provider changes                            | No provider/model mismatch                                               |
+|                                                         | marks an AI-inferred field as user-confirmed once edited              | Inferred → user origin tracking                                          |
+|                                                         | converts a filled draft into a typed workload line                    | Draft → validated `WorkloadLine`                                         |
+|                                                         | reports a message for each missing or invalid field                   | Field-level error messages                                               |
+|                                                         | rejects fractional request counts and models missing from the catalog | Catalog-aware validation                                                 |
+| `tests/workloads/draft-store.test.ts`                   | persists every change and restores it in a new store                  | **Form state survives reloads**                                          |
+|                                                         | ignores corrupt or schema-invalid stored data and starts fresh        | Untrusted localStorage can't crash the page                              |
+|                                                         | keeps working in memory when storage throws                           | Private mode / quota errors                                              |
+|                                                         | notifies subscribers on change but not on no-op actions               | Store contract for `useSyncExternalStore`                                |
+| `tests/workloads/workload-builder.test.tsx` (happy-dom) | restores the draft after a remount (simulated page reload)            | End-to-end persistence through the real component                        |
+|                                                         | shows field errors and focuses the first invalid field on submit      | Accessible error handling (`role=alert`, `aria-invalid`, focus)          |
+|                                                         | calculates and shows the estimate for a fully filled workload         | Builder → real engine → results summary                                  |
+|                                                         | keeps the inputs and shows a clear error when the calculation fails   | Failure path keeps the user's work                                       |
+|                                                         | duplicates and removes a workload by its name                         | Accessible button names; last line can't be removed                      |
+|                                                         | fills the form from plain English for review, without calculating     | AI proposals land in the form with badges and notes; no auto-calculation |
+|                                                         | shows the AI failure message and keeps the manual form usable         | Fallback to manual entry                                                 |
 
 ## Model tiers
 
@@ -103,3 +105,48 @@ Assignment minimum: 8 tests, of which ≥5 on the cost engine (including one pro
 |                                             | rejects schema-invalid workloads with 422 and field paths | Zod errors surface field paths |
 |                                             | rejects models missing from the catalog with 422          | Unknown model                  |
 |                                             | rejects oversized bodies with 413                         | 64 KB body cap                 |
+
+## AI intake
+
+| File                                    | Test                                                                               | What it covers                                                      |
+| --------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `tests/intake/normalize-intake.test.ts` | rejects output that is not JSON                                                    | **LLM output validation:** prose instead of JSON is discarded       |
+|                                         | rejects JSON that doesn't match the schema                                         | **LLM output validation:** wrong types, unknown enums, missing keys |
+|                                         | treats an empty extraction as a failure so the user falls back to the form         | Empty output → manual form                                          |
+|                                         | converts a valid line into an editable draft line with origins                     | Stated vs inferred field origins                                    |
+|                                         | blanks models that aren't in the catalog instead of guessing                       | No invented models or prices                                        |
+|                                         | fixes a wrong provider when the model id is unambiguous                            | Catalog matching                                                    |
+|                                         | blanks out-of-range numbers and fills missing optional fields as inferred defaults | Range checks; defaults marked inferred                              |
+|                                         | caps the number of lines and says so                                               | 20-line cap                                                         |
+| `tests/intake/handle-intake.test.ts`    | returns proposed lines for review and records the actual spend                     | Happy path; reservation settled to actual cost                      |
+|                                         | rejects descriptions that are empty or too long before calling the model           | Input length limits, no spend                                       |
+|                                         | falls back to manual entry when AI is disabled or unpriced                         | Kill switch; unpriced model never runs                              |
+|                                         | discards malformed model output and charges the budget for it                      | Invalid output → fallback; spend still counted                      |
+|                                         | tells the user when no workload was found (e.g. off-topic or injected text)        | Prompt-injection / off-topic handling                               |
+|                                         | reports a timeout as its own error                                                 | Timeout path                                                        |
+|                                         | does not charge the budget for provider 5xx errors                                 | Spend accounting on provider failure                                |
+|                                         | refuses once the daily budget is used up                                           | **$5/day cap**                                                      |
+|                                         | never lets concurrent requests reserve more than the cap                           | **Concurrency-safe budget** (40 parallel calls)                     |
+|                                         | rate-limits by client after 5 requests a minute                                    | Per-IP rate limit                                                   |
+
+## Reports and leads
+
+| File                                      | Test                                                                    | What it covers                                          |
+| ----------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------- |
+| `tests/reports/reports-and-leads.test.ts` | stores a report with server-computed numbers and returns its public URL | Client can't forge stored numbers                       |
+|                                           | refuses to save when no persistent storage is configured                | No silent data loss in production                       |
+|                                           | returns a public report without internal ids or any lead details        | **Public DTO redaction** (email, company, ids, IP hash) |
+|                                           | returns null for unknown or malformed slugs                             | Slug validation                                         |
+|                                           | saves a valid lead and sends the report link                            | Lead capture + email                                    |
+|                                           | rejects invalid emails, unknown reports and oversized fields            | Lead validation and length limits                       |
+|                                           | keeps the lead when the email provider fails                            | Email failure isolation                                 |
+|                                           | silently drops honeypot submissions                                     | Bot control                                             |
+|                                           | rate-limits lead submissions per client                                 | Per-IP rate limit on leads                              |
+
+## Postgres integration (needs `DATABASE_URL`)
+
+| File                                        | Test                                                     | What it covers                          |
+| ------------------------------------------- | -------------------------------------------------------- | --------------------------------------- |
+| `tests/integration/postgres-stores.test.ts` | never reserves past the cap under 30 concurrent requests | Atomic budget `UPDATE` on real Postgres |
+|                                             | counts rate-limit hits atomically                        | Concurrent counter upserts              |
+|                                             | round-trips a report and stores a lead against it        | Report and lead persistence             |
