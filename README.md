@@ -4,7 +4,7 @@ TokenWise is a free, no-login web app that tells engineers and founders what the
 
 - **Live app:** <https://tokenwise-weld-eta.vercel.app>
 - **Sample report:** <https://tokenwise-weld-eta.vercel.app/r/pKzMIJiixs70LjRS> (three labelled sample workloads)
-- **Demo video:** _TODO (owner): record and link a 2–3 minute walkthrough._
+- **Demo video (2 min 20 s, captioned, no audio):** <https://tokenwise-weld-eta.vercel.app/demo/tokenwise-demo.webm>. It is a screen recording of the live site, driven by a Playwright script, so it shows the real product end to end: plain-English intake, reviewing the AI's guesses, results, the share link, the public report and the methodology page. The file is also in the repo at [public/demo/tokenwise-demo.webm](public/demo/tokenwise-demo.webm).
 
 ## Screenshots
 

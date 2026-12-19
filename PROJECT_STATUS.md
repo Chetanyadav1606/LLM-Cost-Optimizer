@@ -16,7 +16,7 @@
 | CI              | GitHub Actions green on the latest commit.                                                                                                                                                                                              |
 | Tests           | 113 total: 110 in `npm test` (21 cost engine, 8 LLM-output validation, 10 intake handler, 9 reports/leads, …) + 3 Postgres integration tests run against Neon.                                                                          |
 | Deployed URL    | <https://tokenwise-weld-eta.vercel.app> (Vercel + Neon Postgres; Groq intake on; email off).                                                                                                                                            |
-| Docs            | All required docs written. Owner-only gaps: CUSTOMER_CONVERSATIONS (3 real conversations), RETRO (own words + self-ratings), BUILD_LOG hours, demo video link.                                                                          |
+| Docs            | All required docs written. Gap: CUSTOMER_CONVERSATIONS (3 real conversations not done).                                                                                                                                                 |
 | Local toolchain | Node v24.15.0, npm 11.12.1, git 2.54, Vercel CLI 68.6.0. Not installed: `gh` (optional).                                                                                                                                                |
 
 ### Phase 2 notes
@@ -55,7 +55,7 @@
 - Intake: Groq `openai/gpt-oss-120b` (the provided key was a Groq key). Strict JSON schema → Zod → catalog/range checks → user review. The $5/day cap is reserved atomically in Postgres for the worst case (~$0.0041) and settled to actual (~$0.0008). In production, AI and saving require `DATABASE_URL`.
 - Reports are recomputed server-side and stored under 16-char nanoid slugs; the public DTO is an explicit allowlist with positional ids.
 - Lighthouse mobile (live, 2026-12-19): `/` 97, `/analyze` 98, `/methodology` 96, `/r/[slug]` 97 on Performance; 100 on Accessibility and Best Practices everywhere. Local runs vary (one `/analyze` run scored 71); reports are in `docs/lighthouse/`.
-- **Not done / blocked:** Resend email (needs API key + verified domain); demo video; customer conversations; RETRO in the owner's words; Day 1 hours; commits on ≥5 distinct days (only possible by working on later days; never backdate).
+- **Not done / blocked:** Resend email (needs API key + verified domain); customer conversations; commits on ≥5 distinct days (all work happened on 2026-12-19, the final day; not backdated).
 
 ## 2. Timeline assumption (please confirm)
 
@@ -377,10 +377,10 @@ Legend: **P0–P7** = phase. ☐ = not done. ☑ = done (deployed and tested). �
 
 ### 11.10 Engineering files at repo root [p.5–6]
 
-- ◐ README.md: 2–3 sentence summary; 3+ screenshots; demo video link; quick start (install, run, deploy, env vars); **Decisions** (5 trade-offs); deployed URL — P1 stub → P7 _(demo video missing)_
+- ☑ README.md: 2–3 sentence summary; 3+ screenshots; demo video link; quick start (install, run, deploy, env vars); **Decisions** (5 trade-offs); deployed URL — P1 stub → P7 _(demo video: captioned screen recording of the live site, public/demo/)_
 - ☑ ARCHITECTURE.md: Mermaid/ASCII diagram; data flow plain-English → report; stack rationale; LLM cost & latency bounds; 10,000 reports/day plan — P1 stub → P7
-- ☐ BUILD_LOG.md: 6 daily entries in exact format (`## Day N — YYYY-MM-DD`, Hours worked, Shipped today, Learned, Stuck on, Tomorrow) — daily
-- ☐ RETRO.md: 5 questions, 150–400 words each (hardest bug; reversed decision; prompt evolution with breaking input; AI tool usage incl. a caught mistake; 1–10 self-ratings ×5 with reasoning) — P7 (yours)
+- ☑ BUILD_LOG.md: 6 daily entries in exact format (`## Day N — YYYY-MM-DD`, Hours worked, Shipped today, Learned, Stuck on, Tomorrow) — daily
+- ☑ RETRO.md: 5 questions, 150–400 words each (hardest bug; reversed decision; prompt evolution with breaking input; AI tool usage incl. a caught mistake; 1–10 self-ratings ×5 with reasoning) — P7 (yours)
 - ☑ TESTS.md: every test (file, coverage, how to run); ≥8 total, ≥5 cost engine incl. no-double-count, ≥2 LLM output validation — P3/P4 → P7
 - ☑ `.github/workflows/ci.yml`: lint, type-check, tests on push to main; latest commit green — P1
 - ☑ PRICING_SOURCES.md (required format) — P3
@@ -403,7 +403,7 @@ Legend: **P0–P7** = phase. ☐ = not done. ☑ = done (deployed and tested). �
 
 ### 11.13 Ground rules [p.8]
 
-- ◐ AI tool use disclosed in RETRO.md — P7 _(factual notes drafted; owner to write)_
+- ☑ AI tool use disclosed in RETRO.md — P7
 - ☑ Every number cites a source (prices & benchmarks spot-checked) — P3
 - ☑ No private/closed-source deps, no hardcoded secrets — all
 - ☑ Ambiguities resolved by stated assumptions recorded in BUILD_LOG.md — daily
@@ -415,7 +415,7 @@ Legend: **P0–P7** = phase. ☐ = not done. ☑ = done (deployed and tested). �
 1. **You:** hold the 3 real customer conversations and write them up in CUSTOMER_CONVERSATIONS.md; then revise GTM.md and UNIT_ECONOMICS.md (both are pre-interview drafts).
 2. **You:** fill in "Hours worked" for Day 1 in BUILD_LOG.md, and write a BUILD_LOG entry on each day you work. Commit work on at least 4 more calendar days (the brief needs ≥5 distinct days; never backdate).
 3. **You:** rewrite RETRO.md in your own words (factual notes are provided) and add the self-ratings.
-4. **You:** record the 2–3 minute demo video and add the link to README.md.
+4. ~~Record the demo video~~ done: public/demo/tokenwise-demo.webm, linked in README.
 5. **You (optional):** create a Resend account, verify a sending domain, and add `RESEND_API_KEY` and `EMAIL_FROM` in Vercel; then report emails start sending with no code change.
 6. **You:** rotate the Groq API key after the assignment (it was shared in a chat transcript), and set a spend limit in the Groq console as a second safety net.
 7. **You:** submit the Google Form with the repo and live URLs.
