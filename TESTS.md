@@ -2,9 +2,9 @@
 
 Run everything once: `npm test` (Vitest). Watch mode: `npm run test:watch`. Run one file: `npx vitest run tests/workloads/draft.test.ts`. CI runs `npm test` on every push to `main` and on pull requests.
 
-Assignment minimum: 8 tests, of which ≥5 on the cost engine (including one proving levers are not double-counted) and ≥2 on validating LLM output. _The cost-engine and LLM-validation suites arrive in Phases 3 and 4._
+Assignment minimum: 8 tests, of which ≥5 on the cost engine (including one proving levers are not double-counted) and ≥2 on validating LLM output. Cost engine: 21 tests in `tests/cost-engine/analyze.test.ts` (double counting: "prices caching on the replacement model, not on the model being replaced" and "reconciles every lever combination"). _The LLM-validation suite arrives in Phase 4._
 
-**Total: 49 tests in 8 files, all passing.**
+**Total: 81 tests in 11 files, all passing.**
 
 ## Domain schemas
 
@@ -54,5 +54,52 @@ Assignment minimum: 8 tests, of which ≥5 on the cost engine (including one pro
 |                                                         | notifies subscribers on change but not on no-op actions               | Store contract for `useSyncExternalStore`                       |
 | `tests/workloads/workload-builder.test.tsx` (happy-dom) | restores the draft after a remount (simulated page reload)            | End-to-end persistence through the real component               |
 |                                                         | shows field errors and focuses the first invalid field on submit      | Accessible error handling (`role=alert`, `aria-invalid`, focus) |
-|                                                         | accepts a fully filled workload                                       | Happy path through the UI                                       |
+|                                                         | calculates and shows the estimate for a fully filled workload         | Builder → real engine → results summary                         |
+|                                                         | keeps the inputs and shows a clear error when the calculation fails   | Failure path keeps the user's work                              |
 |                                                         | duplicates and removes a workload by its name                         | Accessible button names; last line can't be removed             |
+
+## Model tiers
+
+| File                               | Test                                                            | What it covers           |
+| ---------------------------------- | --------------------------------------------------------------- | ------------------------ |
+| `tests/domain/model-tiers.test.ts` | loads the committed tiers, each with at least one evidence link | Every placement is cited |
+|                                    | rates every provider's flagship model for chat                  | Coverage                 |
+|                                    | returns null for a model with no placement                      | Unrated stays unrated    |
+|                                    | rejects placements for models missing from the pricing catalog  | Data integrity           |
+|                                    | rejects duplicate placements and placements without evidence    | Data integrity           |
+
+## Cost engine
+
+| File                                | Test                                                                                 | What it covers                                                |
+| ----------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| `tests/cost-engine/analyze.test.ts` | prices input and output tokens from the per-1M list prices                           | Baseline cost formula                                         |
+|                                     | aggregates several lines and annualises savings                                      | Totals across lines, ×12                                      |
+|                                     | throws for a model that is not in the catalog                                        | No silent zero-cost lines                                     |
+|                                     | keeps a frontier requirement on the only frontier-rated model                        | Quality requirement is respected                              |
+|                                     | 'good enough' moves to the cheapest frontier-or-strong model                         | Tier eligibility                                              |
+|                                     | 'cheapest that works' may use a basic-tier model, but only one rated for the task    | Unrated models never recommended                              |
+|                                     | warns when the current model is rated below the stated requirement                   | Honest warnings                                               |
+|                                     | lists up to three alternatives with price, tier and a trade-off                      | Alternatives list                                             |
+|                                     | uses the provider's read and write prices on the repeated prefix                     | Cache maths with write premium                                |
+|                                     | charges the normal input price for cache misses when there is no write premium       | Cache maths without write price                               |
+|                                     | skips caching below the provider's minimum prefix or at sparse traffic               | Cache eligibility rules                                       |
+|                                     | applies batch rates only to the share of requests that can wait                      | Batch maths                                                   |
+|                                     | stacks batch with caching only where the provider documents it                       | Conservative stacking                                         |
+|                                     | partitions requests between the current model and a cheaper same-provider model      | Routing maths                                                 |
+|                                     | prices caching on the replacement model, not on the model being replaced             | **No double counting** across levers                          |
+|                                     | gives no caching savings when the replacement model has no caching                   | Lever interaction                                             |
+|                                     | reconciles every lever combination and never optimises below zero                    | **Lever savings sum exactly to baseline − optimized** (sweep) |
+|                                     | is a separate flat 20% off the optimised spend, never mixed into the optimised total | Meterline committed-capacity scenario                         |
+|                                     | returns identical output for identical input                                         | Determinism                                                   |
+|                                     | explains each line in one sentence and traces every lever in order                   | Explanation + trace                                           |
+|                                     | says so honestly when nothing can be saved                                           | Already-efficient case                                        |
+
+## Analyze API
+
+| File                                        | Test                                                      | What it covers                 |
+| ------------------------------------------- | --------------------------------------------------------- | ------------------------------ |
+| `tests/cost-engine/analyze-request.test.ts` | returns a deterministic analysis for a valid workload     | 200 path                       |
+|                                             | rejects malformed JSON with 400                           | Bad JSON                       |
+|                                             | rejects schema-invalid workloads with 422 and field paths | Zod errors surface field paths |
+|                                             | rejects models missing from the catalog with 422          | Unknown model                  |
+|                                             | rejects oversized bodies with 413                         | 64 KB body cap                 |

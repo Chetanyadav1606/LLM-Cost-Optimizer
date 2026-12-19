@@ -20,4 +20,23 @@ src/server/           database, email, report repository (Phase 5–6)
 data/                 versioned pricing + model-tier JSON, each record cited
 ```
 
+## Cost engine (Phase 3)
+
+`src/lib/cost-engine/` is a pure function: `analyzeWorkload(workload, catalog, tierLookup)`. It reads no clock, no network and no randomness, so the same input always gives the same report. It never calls an LLM.
+
+**Lever order** (fixed, applied per workload line):
+
+1. **Model choice.** Move to the cheapest model whose quality tier for this task meets the line's requirement (Frontier → Frontier only; Good enough → Frontier or Strong; Cheapest → any rated model). Unrated models are never recommended. The line only moves if the new model is strictly cheaper.
+2. **Routing.** Send an assumed share of easy requests (30% for chat, classification, summarization and RAG; 20% for code and agentic) to the cheapest rated same-provider model that is cheaper still.
+3. **Prompt caching.** Applied to the repeated-prefix share at a 90% hit rate, only when the provider publishes a cached price, the prefix meets the provider's minimum and volume is at least 8,640 requests/month (one every 5 minutes).
+4. **Batch.** Applied to the batch-eligible share at the provider's batch price; combined with caching only where the provider documents that the discounts stack.
+
+Each lever's saving is the change in cost from the previous step, measured on the traffic it actually touches. The savings therefore add up exactly to baseline − optimized, with no double counting (a test checks this across a sweep of inputs).
+
+**Meterline committed capacity** (20% off optimized spend) is shown as a separate scenario, never folded into the optimized number.
+
+**Inputs the engine trusts:** prices in `data/pricing/*.json` (each with a source URL and check date) and tiers in `data/model-tiers.json`, generated from cited benchmark numbers in `data/benchmarks.json` by `scripts/build-model-tiers.mjs` (see `MODEL_TIERS.md`). Every assumption above lives in `src/lib/cost-engine/assumptions.ts` with its rationale and is returned with each report.
+
+**API:** `POST /api/analyze` validates the body with Zod (64 KB cap) and returns the analysis. Prices and tiers stay on the server; the browser receives only the computed report.
+
 _TODO (Phase 7): system diagram, data flow from plain-English input to final report, LLM cost & latency bounds, 10,000 reports/day._
