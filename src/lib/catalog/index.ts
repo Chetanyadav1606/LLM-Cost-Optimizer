@@ -6,13 +6,10 @@ import google from "../../../data/pricing/google.json";
 import groq from "../../../data/pricing/groq.json";
 import mistral from "../../../data/pricing/mistral.json";
 import openai from "../../../data/pricing/openai.json";
-import {
-  PricingRecordSchema,
-  ProviderSchema,
-  type PricingRecord,
-  type Provider,
-} from "../domain/catalog";
+import { PricingRecordSchema, ProviderSchema, type Catalog } from "../domain/catalog";
 import type { CatalogSummary } from "./summary";
+
+export type { Catalog };
 
 const ProviderFileSchema = z
   .object({ provider: ProviderSchema, models: z.array(PricingRecordSchema).min(1) })
@@ -27,10 +24,6 @@ const ProviderFileSchema = z
       }
     });
   });
-
-export interface Catalog {
-  providers: (Provider & { models: PricingRecord[] })[];
-}
 
 /**
  * Parsed once at module load. Invalid data throws, so a bad price file fails

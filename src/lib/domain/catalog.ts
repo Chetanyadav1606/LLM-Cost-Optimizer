@@ -90,15 +90,26 @@ export const QUALITY_TIERS = ["frontier", "strong", "basic"] as const;
 export const QualityTierSchema = z.enum(QUALITY_TIERS);
 export type QualityTier = z.infer<typeof QualityTierSchema>;
 
+export const TierEvidenceSchema = z.object({
+  url: z.url(),
+  type: z.enum(["benchmark", "leaderboard", "provider_docs"]),
+  /** What the source shows, e.g. "SWE-bench Verified 61.2%". */
+  detail: z.string().min(1),
+});
+export type TierEvidence = z.infer<typeof TierEvidenceSchema>;
+
 export const ModelTierRecordSchema = z.object({
   providerId: z.string().min(1),
   modelId: z.string().min(1),
   taskType: TaskTypeSchema,
   tier: QualityTierSchema,
-  evidenceUrl: z.url(),
-  evidenceType: z.enum(["benchmark", "leaderboard", "provider_docs"]),
+  evidence: z.array(TierEvidenceSchema).min(1),
   checkedAt: CheckedDateSchema,
   /** Where judgment was needed beyond what the evidence says directly. */
   judgmentNote: z.string().default(""),
 });
 export type ModelTierRecord = z.infer<typeof ModelTierRecordSchema>;
+
+export interface Catalog {
+  providers: (Provider & { models: PricingRecord[] })[];
+}
