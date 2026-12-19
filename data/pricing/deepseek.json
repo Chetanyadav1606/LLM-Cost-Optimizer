@@ -1,0 +1,58 @@
+{
+  "provider": {
+    "id": "deepseek",
+    "name": "DeepSeek",
+    "pricingUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+    "notes": "DeepSeek lists only two models, so there is no mid-tier option. Prices are the published peak-hour rates (01:00-04:00 and 06:00-10:00 UTC, Mon-Fri); off-peak is half price. Peak is used as the list price."
+  },
+  "models": [
+    {
+      "providerId": "deepseek",
+      "modelId": "deepseek-v4-pro",
+      "displayName": "DeepSeek V4 Pro",
+      "sizeClass": "flagship",
+      "inputUsdPerMTok": "1.32",
+      "outputUsdPerMTok": "3.96",
+      "cache": {
+        "supported": true,
+        "writeUsdPerMTok": null,
+        "readUsdPerMTok": "0.044",
+        "minPrefixTokens": null,
+        "sourceUrl": "https://api-docs.deepseek.com/guides/kv_cache",
+        "notes": "Peak rates shown. Off-peak (half): cache hit $0.022, miss $0.66, output $1.98. Caching 'enabled by default for all users'; no write fee; cleared 'usually within a few hours to a few days'; minimum/interval not stated."
+      },
+      "batch": {
+        "supported": false,
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+        "notes": "No batch API mentioned on pricing or caching pages; off-peak discount is the closest equivalent."
+      },
+      "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+      "checkedAt": "2026-12-19",
+      "notes": "Page lists peak and off-peak; does not label either as 'standard'. Peak = 01:00–04:00 and 06:00–10:00 UTC Mon–Fri (excl. Chinese public holidays); all other hours off-peak at half price. Peak used here as the base price. Only two models listed, so no mid tier."
+    },
+    {
+      "providerId": "deepseek",
+      "modelId": "deepseek-flash",
+      "displayName": "DeepSeek Flash",
+      "sizeClass": "small",
+      "inputUsdPerMTok": "0.3",
+      "outputUsdPerMTok": "1.2",
+      "cache": {
+        "supported": true,
+        "writeUsdPerMTok": null,
+        "readUsdPerMTok": "0.006",
+        "minPrefixTokens": null,
+        "sourceUrl": "https://api-docs.deepseek.com/guides/kv_cache",
+        "notes": "Peak rates. Off-peak: hit $0.003, miss $0.15, output $0.6. Automatic caching."
+      },
+      "batch": {
+        "supported": false,
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+        "notes": "No batch API documented."
+      },
+      "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+      "checkedAt": "2026-12-19",
+      "notes": "Legacy name deepseek-v4-flash still accepted, served by Flash at Flash pricing."
+    }
+  ]
+}

@@ -26,11 +26,17 @@ export const CachePricingSchema = z.discriminatedUnion("supported", [
     /** Price for writing the prefix to cache; null when the provider charges no write premium. */
     writeUsdPerMTok: UsdPerMTokSchema.nullable(),
     readUsdPerMTok: UsdPerMTokSchema,
-    /** Shortest prefix the provider will cache, in tokens. */
-    minPrefixTokens: z.number().int().nonnegative(),
+    /** Shortest prefix the provider will cache, in tokens; null when the docs give none. */
+    minPrefixTokens: z.number().int().nonnegative().nullable(),
+    /** Official page documenting the cache rules. */
+    sourceUrl: z.url(),
     notes: z.string().default(""),
   }),
-  z.object({ supported: z.literal(false), notes: z.string().default("") }),
+  z.object({
+    supported: z.literal(false),
+    sourceUrl: z.url().optional(),
+    notes: z.string().default(""),
+  }),
 ]);
 export type CachePricing = z.infer<typeof CachePricingSchema>;
 
@@ -39,11 +45,20 @@ export const BatchPricingSchema = z.discriminatedUnion("supported", [
     supported: z.literal(true),
     inputUsdPerMTok: UsdPerMTokSchema,
     outputUsdPerMTok: UsdPerMTokSchema,
-    /** Whether cache pricing still applies to batched requests, per provider docs. */
+    /**
+     * Whether cache pricing still applies to batched requests, per provider docs.
+     * Undocumented means false: we never claim a stacked discount we can't cite.
+     */
     stacksWithCache: z.boolean(),
+    /** Official page documenting batch pricing. */
+    sourceUrl: z.url(),
     notes: z.string().default(""),
   }),
-  z.object({ supported: z.literal(false), notes: z.string().default("") }),
+  z.object({
+    supported: z.literal(false),
+    sourceUrl: z.url().optional(),
+    notes: z.string().default(""),
+  }),
 ]);
 export type BatchPricing = z.infer<typeof BatchPricingSchema>;
 
@@ -66,6 +81,8 @@ export const ProviderSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
   pricingUrl: z.url(),
+  /** e.g. why a size class is missing for this provider. */
+  notes: z.string().default(""),
 });
 export type Provider = z.infer<typeof ProviderSchema>;
 

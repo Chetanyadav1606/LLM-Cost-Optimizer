@@ -1,0 +1,91 @@
+{
+  "provider": {
+    "id": "google",
+    "name": "Google Gemini API",
+    "pricingUrl": "https://aistudio.google.com/docs/pricing",
+    "notes": ""
+  },
+  "models": [
+    {
+      "providerId": "google",
+      "modelId": "gemini-4-carbon",
+      "displayName": "Gemini 4 Carbon",
+      "sizeClass": "flagship",
+      "inputUsdPerMTok": "4.00",
+      "outputUsdPerMTok": "20.00",
+      "cache": {
+        "supported": true,
+        "writeUsdPerMTok": null,
+        "readUsdPerMTok": "0.20",
+        "minPrefixTokens": 4096,
+        "sourceUrl": "https://aistudio.google.com/docs/caching",
+        "notes": "'Implicit caching only (explicit caching is not supported)'. Automatic; best-effort TTL up to 24h in RAM. No storage fee listed. Currently no cache-write charge; pricing page warns: 'Starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x your service tier's base input rate' (would be $5.00)."
+      },
+      "batch": {
+        "supported": true,
+        "inputUsdPerMTok": "2.00",
+        "outputUsdPerMTok": "10.00",
+        "stacksWithCache": true,
+        "sourceUrl": "https://aistudio.google.com/docs/caching",
+        "notes": "Batch caching price $0.10. Caching doc: Gemini 4 models 'apply their full discount across Standard, Flex, Batch, and Priority tiers'; Batch jobs 'continue to use free implicit caching with no cache-write charges for now.'"
+      },
+      "sourceUrl": "https://aistudio.google.com/docs/pricing",
+      "checkedAt": "2026-12-19",
+      "notes": "Models page: 'Our strongest reasoning model for complex software engineering'. No prompt-length tiering shown. GA/preview status not labeled on page."
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-4-neon",
+      "displayName": "Gemini 4 Neon",
+      "sizeClass": "mid",
+      "inputUsdPerMTok": "3.00",
+      "outputUsdPerMTok": "15.00",
+      "cache": {
+        "supported": true,
+        "writeUsdPerMTok": null,
+        "readUsdPerMTok": "0.15",
+        "minPrefixTokens": 4096,
+        "sourceUrl": "https://aistudio.google.com/docs/caching",
+        "notes": "Implicit caching only; same Jan 12, 2027 1.25x write change ($3.75)."
+      },
+      "batch": {
+        "supported": true,
+        "inputUsdPerMTok": "1.50",
+        "outputUsdPerMTok": "7.50",
+        "stacksWithCache": true,
+        "sourceUrl": "https://aistudio.google.com/docs/caching",
+        "notes": "Batch caching price $0.075."
+      },
+      "sourceUrl": "https://aistudio.google.com/docs/pricing",
+      "checkedAt": "2026-12-19",
+      "notes": "'Frontier-level intelligence with fast task completion'. Alternatives at mid: gemini-helium and gemini-4-hydrogen both $1.50/$7.50 (Hydrogen undescribed on models page)."
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-3.5-flash-lite",
+      "displayName": "Gemini 3.5 Flash-Lite",
+      "sizeClass": "small",
+      "inputUsdPerMTok": "0.30",
+      "outputUsdPerMTok": "2.50",
+      "cache": {
+        "supported": true,
+        "writeUsdPerMTok": null,
+        "readUsdPerMTok": "0.03",
+        "minPrefixTokens": 4096,
+        "sourceUrl": "https://aistudio.google.com/docs/caching",
+        "notes": "Storage $1.00 / 1M tokens per hour (explicit caching). Implicit caching automatic. Model not in caching doc's per-model table; 4096 taken from general floor 'at least 4,096 input tokens on Gemini 4 and Gemini 3 models' (assumes 3.5 counts as Gemini 3 family)."
+      },
+      "batch": {
+        "supported": true,
+        "inputUsdPerMTok": "0.15",
+        "outputUsdPerMTok": "1.25",
+        "stacksWithCache": true,
+        "sourceUrl": "https://aistudio.google.com/docs/pricing",
+        "notes": "Batch row lists caching $0.015 (half of standard), implying cache discount applies in Batch."
+      },
+      "sourceUrl": "https://aistudio.google.com/docs/pricing",
+      "checkedAt": "2026-12-19",
+      "notes": "Models page: 'Our fastest, most cost-effective 3.5 model'; Stable. No Gemini 4 Flash-Lite found. Older cheaper options exist: gemini-3.1-flash-lite $0.25/$1.50, gemini-2.5-flash-lite $0.10/$0.40."
+    }
+  ]
+}

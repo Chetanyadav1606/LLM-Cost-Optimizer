@@ -1,0 +1,118 @@
+{
+  "provider": {
+    "id": "openai",
+    "name": "OpenAI",
+    "pricingUrl": "https://developers.openai.com/api/docs/pricing",
+    "notes": ""
+  },
+  "models": [
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.3-astra",
+      "displayName": "GPT-6.3 Astra",
+      "sizeClass": "flagship",
+      "inputUsdPerMTok": "8.00",
+      "outputUsdPerMTok": "40.00",
+      "cache": {
+        "supported": true,
+        "writeUsdPerMTok": "10.00",
+        "readUsdPerMTok": "0.40",
+        "minPrefixTokens": 1024,
+        "sourceUrl": "https://developers.openai.com/api/docs/guides/prompt-caching",
+        "notes": "Short-context (<=272K) rates. writeUsdPerMTok is the default 30-minute write (1.25x input); 12h write (Responses API only) is $20.00 (2.5x). Read = 0.05x input for GPT-6.3 Astra. 'Prompt caching is enabled by default'; GPT-5.6+ supports implicit and explicit (prompt_cache_breakpoint) modes. 'The minimum cacheable prompt length is 1,024 tokens for GPT-5.6 and later.' Write rates are total rates, not surcharges."
+      },
+      "batch": {
+        "supported": true,
+        "inputUsdPerMTok": "4.00",
+        "outputUsdPerMTok": "20.00",
+        "stacksWithCache": true,
+        "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+        "notes": "Batch table row: '| gpt-6.3-astra | $4.00 | $20.00 | $0.20 | $5.00 | $10.00 | ...' (cached input $0.20, 30m write $5.00, 12h write $10.00). stacksWithCache inferred from the Batch pricing table listing discounted cached-input and cache-write prices; the batch guide itself only says '50% cost discount compared to synchronous APIs' and does not mention caching."
+      },
+      "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+      "checkedAt": "2026-12-19",
+      "notes": "Models page: 'Our flagship model for your hardest projects.' Long context (>272K input): $16.00 in / $60.00 out / $0.80 cached; 'Above 272,000 input tokens, Long rates apply to all input and output tokens in that request.'"
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.2-sol",
+      "displayName": "GPT-6.2 Sol",
+      "sizeClass": "mid",
+      "inputUsdPerMTok": "2.00",
+      "outputUsdPerMTok": "10.00",
+      "cache": {
+        "supported": true,
+        "writeUsdPerMTok": "2.50",
+        "readUsdPerMTok": "0.10",
+        "minPrefixTokens": 1024,
+        "sourceUrl": "https://developers.openai.com/api/docs/guides/prompt-caching",
+        "notes": "Short-context rates. 30m write $2.50 (1.25x); 12h write $5.00. Read 0.05x input. Automatic by default, explicit breakpoints optional."
+      },
+      "batch": {
+        "supported": true,
+        "inputUsdPerMTok": "1.00",
+        "outputUsdPerMTok": "5.00",
+        "stacksWithCache": true,
+        "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+        "notes": "Batch row: '| gpt-6.2-sol | $1.00 | $5.00 | $0.05 | $1.25 | $2.50 | ...'. Same inference on stacking as above."
+      },
+      "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+      "checkedAt": "2026-12-19",
+      "notes": "Models page: 'Our go-to model for everyday work, from coding to powering agents at scale.' Long context (>272K): $4.00 / $15.00 / $0.20 cached."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6-luna",
+      "displayName": "GPT-6 Luna",
+      "sizeClass": "small",
+      "inputUsdPerMTok": "0.10",
+      "outputUsdPerMTok": "0.50",
+      "cache": {
+        "supported": true,
+        "writeUsdPerMTok": "0.125",
+        "readUsdPerMTok": "0.01",
+        "minPrefixTokens": 1024,
+        "sourceUrl": "https://developers.openai.com/api/docs/guides/prompt-caching",
+        "notes": "Short-context rates. 30m write $0.125; 12h write $0.25. Read 0.1x input."
+      },
+      "batch": {
+        "supported": true,
+        "inputUsdPerMTok": "0.05",
+        "outputUsdPerMTok": "0.25",
+        "stacksWithCache": true,
+        "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+        "notes": "Batch row: '| gpt-6-luna | $0.05 | $0.25 | $0.005 | $0.0625 | $0.125 | ...'."
+      },
+      "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+      "checkedAt": "2026-12-19",
+      "notes": "Models page: 'Our most efficient model for focused, high-volume tasks.' Long context (>272K): $0.20 / $0.75 / $0.02 cached."
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.1-terra",
+      "displayName": "GPT-6.1 Terra",
+      "sizeClass": "mid",
+      "inputUsdPerMTok": "1.00",
+      "outputUsdPerMTok": "5.00",
+      "cache": {
+        "supported": true,
+        "writeUsdPerMTok": "1.25",
+        "readUsdPerMTok": "0.05",
+        "minPrefixTokens": 1024,
+        "sourceUrl": "https://developers.openai.com/api/docs/guides/prompt-caching",
+        "notes": "Extra model (between Sol and Luna). 30m write $1.25; 12h write $2.50. Read 0.05x input."
+      },
+      "batch": {
+        "supported": true,
+        "inputUsdPerMTok": "0.50",
+        "outputUsdPerMTok": "2.50",
+        "stacksWithCache": true,
+        "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+        "notes": "Batch row: '| gpt-6.1-terra | $0.50 | $2.50 | $0.025 | $0.625 | $1.25 | ...'."
+      },
+      "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+      "checkedAt": "2026-12-19",
+      "notes": "Optional extra; listed on models page. Long context (>272K): $2.00 / $7.50."
+    }
+  ]
+}

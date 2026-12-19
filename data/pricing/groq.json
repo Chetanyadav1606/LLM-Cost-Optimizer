@@ -1,0 +1,85 @@
+{
+  "provider": {
+    "id": "groq",
+    "name": "Groq (hosted open-weight)",
+    "pricingUrl": "https://console.groq.com/docs/models",
+    "notes": "Groq hosts open-weight models. The only priced mid-size model is in Preview; GA Llama models are 'contact sales' with no public price, so they are not included."
+  },
+  "models": [
+    {
+      "providerId": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "displayName": "GPT-OSS 120B (Groq)",
+      "sizeClass": "flagship",
+      "inputUsdPerMTok": "0.33",
+      "outputUsdPerMTok": "0.71",
+      "cache": {
+        "supported": true,
+        "writeUsdPerMTok": null,
+        "readUsdPerMTok": "0.17",
+        "minPrefixTokens": 1024,
+        "sourceUrl": "https://console.groq.com/docs/prompt-caching",
+        "notes": "Automatic, 'cannot be manually disabled'; '50% discount' on cached input, no extra charge. Min prefix 'ranging from 128 to 1024 tokens depending on the specific model used' (per-model value not given). TTL ~2h after last use (FAQ says 'a few hours'). Minimum prefix set to 1024, the upper bound of the documented 128-1024 range."
+      },
+      "batch": {
+        "supported": true,
+        "inputUsdPerMTok": "0.165",
+        "outputUsdPerMTok": "0.355",
+        "stacksWithCache": false,
+        "sourceUrl": "https://console.groq.com/docs/batch",
+        "notes": "Computed from '50% cost discount compared to synchronous API pricing'. 'The batch discount does not stack with prompt caching discounts.'"
+      },
+      "sourceUrl": "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+      "checkedAt": "2026-12-19",
+      "notes": "Production model. groq.com/pricing did not render a price table; prices from console model page (unit implied per 1M by '3.0M / $1')."
+    },
+    {
+      "providerId": "groq",
+      "modelId": "qwen/qwen3.8-27b",
+      "displayName": "Qwen3.8 27B (Preview)",
+      "sizeClass": "mid",
+      "inputUsdPerMTok": "0.80",
+      "outputUsdPerMTok": "4.00",
+      "cache": {
+        "supported": false,
+        "sourceUrl": "https://console.groq.com/docs/prompt-caching",
+        "notes": "Treated as unsupported: no cached-input price is published for this model. Caching 'currently only supported for' gpt-oss-20b, gpt-oss-120b, gpt-oss-safeguard-20b."
+      },
+      "batch": {
+        "supported": false,
+        "sourceUrl": "https://console.groq.com/docs/batch",
+        "notes": "Not in batch doc's supported chat-model list."
+      },
+      "sourceUrl": "https://console.groq.com/docs/model/qwen/qwen3.8-27b",
+      "checkedAt": "2026-12-19",
+      "notes": "PREVIEW model (Groq: preview models may be discontinued at short notice) — not GA. Priced above the flagship despite being smaller (27B dense). Only GA mid candidate, llama-3.3-70b-versatile, shows no price ('Enterprise' / contact sales). Consider dropping this row."
+    },
+    {
+      "providerId": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "displayName": "GPT-OSS 20B (Groq)",
+      "sizeClass": "small",
+      "inputUsdPerMTok": "0.17",
+      "outputUsdPerMTok": "0.36",
+      "cache": {
+        "supported": true,
+        "writeUsdPerMTok": null,
+        "readUsdPerMTok": "0.09",
+        "minPrefixTokens": 1024,
+        "sourceUrl": "https://console.groq.com/docs/prompt-caching",
+        "notes": "Automatic; 50% cached discount; min prefix 128–1024 depending on model. Minimum prefix set to 1024, the upper bound of the documented 128-1024 range."
+      },
+      "batch": {
+        "supported": true,
+        "inputUsdPerMTok": "0.085",
+        "outputUsdPerMTok": "0.18",
+        "stacksWithCache": false,
+        "sourceUrl": "https://console.groq.com/docs/batch",
+        "notes": "Computed 50%; does not stack with caching."
+      },
+      "sourceUrl": "https://console.groq.com/docs/model/openai/gpt-oss-20b",
+      "checkedAt": "2026-12-19",
+      "notes": "Production model. llama-3.1-8b-instant is production but unpriced (contact sales)."
+    }
+  ]
+}

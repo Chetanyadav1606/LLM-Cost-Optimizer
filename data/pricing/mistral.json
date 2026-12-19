@@ -1,0 +1,85 @@
+{
+  "provider": {
+    "id": "mistral",
+    "name": "Mistral AI",
+    "pricingUrl": "https://docs.mistral.ai/inference/pricing",
+    "notes": "Batch prices are not published per model; they are computed from the documented 50% batch discount."
+  },
+  "models": [
+    {
+      "providerId": "mistral",
+      "modelId": "mistral-large-4-0",
+      "displayName": "Mistral Large 4",
+      "sizeClass": "flagship",
+      "inputUsdPerMTok": "0.7",
+      "outputUsdPerMTok": "2.1",
+      "cache": {
+        "supported": true,
+        "writeUsdPerMTok": null,
+        "readUsdPerMTok": "0.07",
+        "minPrefixTokens": 64,
+        "sourceUrl": "https://docs.mistral.ai/inference/conversations/advanced/prompt-caching",
+        "notes": "Opt-in hinting via prompt_cache_key ('increases the chance of a cache hit, but it doesn't guarantee one'). 64-token blocks: 'Prompts with fewer than 64 tokens don't have cache hits.' No write fee mentioned. TTL not stated."
+      },
+      "batch": {
+        "supported": true,
+        "inputUsdPerMTok": "0.35",
+        "outputUsdPerMTok": "1.05",
+        "stacksWithCache": false,
+        "sourceUrl": "https://docs.mistral.ai/inference/batch-processing",
+        "notes": "Computed from 'Run asynchronous inference on large workloads at a 50% discount.' Batch prices not published per model. Caching+batch interaction not documented. Batch + cache stacking is not documented, so it is treated as not stacking."
+      },
+      "sourceUrl": "https://docs.mistral.ai/inference/pricing",
+      "checkedAt": "2026-12-19",
+      "notes": "Model page: GA, aliases 'mistral-large-4-0' and 'mistral-large' (v26.10). 'Our most capable model for agentic coding and cybersecurity.' mistral.ai/pricing FAQ example ('Mistral Large costs $0.5 /M tokens in and $1.5 /M tokens out') conflicts and is unversioned; docs table used instead."
+    },
+    {
+      "providerId": "mistral",
+      "modelId": "mistral-small-2603",
+      "displayName": "Mistral Small 4",
+      "sizeClass": "mid",
+      "inputUsdPerMTok": "0.15",
+      "outputUsdPerMTok": "0.6",
+      "cache": {
+        "supported": false,
+        "sourceUrl": "https://docs.mistral.ai/inference/conversations/advanced/prompt-caching",
+        "notes": "Treated as unsupported: no cached-input price is published for this model. Pricing table shows '-' for cached input. Caching doc says cached tokens billed at '10% of the standard input price, unless the pricing page lists a different cached input price' — if that applies, read would be 0.015, but unconfirmed."
+      },
+      "batch": {
+        "supported": true,
+        "inputUsdPerMTok": "0.075",
+        "outputUsdPerMTok": "0.3",
+        "stacksWithCache": false,
+        "sourceUrl": "https://docs.mistral.ai/inference/batch-processing",
+        "notes": "Computed 50% discount. Batch + cache stacking is not documented, so it is treated as not stacking."
+      },
+      "sourceUrl": "https://docs.mistral.ai/inference/pricing",
+      "checkedAt": "2026-12-19",
+      "notes": "Model page identifiers: mistral-small-4-0-26-03, mistral-small-2603, mistral-small-latest; GA. Newer Mistral 5 Flash ($0.21/$0.025 cached/$0.6, id mistral-5-flash) and Mistral 5 Nano ($0.105/$0.0125/$0.3, id mistral-5-nano) are 'Public Preview', so excluded."
+    },
+    {
+      "providerId": "mistral",
+      "modelId": "ministral-3b-2512",
+      "displayName": "Ministral 3 (3B)",
+      "sizeClass": "small",
+      "inputUsdPerMTok": "0.1",
+      "outputUsdPerMTok": "0.1",
+      "cache": {
+        "supported": false,
+        "sourceUrl": "https://docs.mistral.ai/inference/conversations/advanced/prompt-caching",
+        "notes": "Treated as unsupported: no cached-input price is published for this model. Pricing table shows '-' for cached input; support unconfirmed."
+      },
+      "batch": {
+        "supported": true,
+        "inputUsdPerMTok": "0.05",
+        "outputUsdPerMTok": "0.05",
+        "stacksWithCache": false,
+        "sourceUrl": "https://docs.mistral.ai/inference/batch-processing",
+        "notes": "Computed 50% discount. Batch + cache stacking is not documented, so it is treated as not stacking."
+      },
+      "sourceUrl": "https://docs.mistral.ai/inference/pricing",
+      "checkedAt": "2026-12-19",
+      "notes": "Model page aliases: ministral-3-3b-25-12, ministral-3b-2512, ministral-3b-latest; GA. 'A tiny and efficient model offering best-in-class text and vision capabilities.'"
+    }
+  ]
+}

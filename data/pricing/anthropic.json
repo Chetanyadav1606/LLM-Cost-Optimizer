@@ -1,0 +1,118 @@
+{
+  "provider": {
+    "id": "anthropic",
+    "name": "Anthropic",
+    "pricingUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "notes": ""
+  },
+  "models": [
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-fable-5-2",
+      "displayName": "Claude Fable 5.2",
+      "sizeClass": "flagship",
+      "inputUsdPerMTok": "8",
+      "outputUsdPerMTok": "40",
+      "cache": {
+        "supported": true,
+        "writeUsdPerMTok": "10",
+        "readUsdPerMTok": "0.20",
+        "minPrefixTokens": 512,
+        "sourceUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "notes": "writeUsdPerMTok = 5-minute cache write (1.25x); 1-hour write $16 (2x). Cache hits 0.025x base input. Explicit cache_control breakpoints or top-level automatic caching. Min cacheable prompt 512 tokens."
+      },
+      "batch": {
+        "supported": true,
+        "inputUsdPerMTok": "4",
+        "outputUsdPerMTok": "20",
+        "stacksWithCache": true,
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "notes": "'Cache multipliers stack with other pricing modifiers, including the Batch API discount and data residency.' Also FAQ: 'Batch API and prompt caching discounts can be combined.'"
+      },
+      "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checkedAt": "2026-12-19",
+      "notes": "Models overview: 'For demanding reasoning and long-horizon agentic work'. Full 1M context at standard pricing (no long-context tier). inference_geo 'us' = 1.1x."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-sonnet-5-5",
+      "displayName": "Claude Sonnet 5.5",
+      "sizeClass": "mid",
+      "inputUsdPerMTok": "2",
+      "outputUsdPerMTok": "10",
+      "cache": {
+        "supported": true,
+        "writeUsdPerMTok": "2.50",
+        "readUsdPerMTok": "0.10",
+        "minPrefixTokens": 512,
+        "sourceUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "notes": "5m write $2.50; 1h write $4. Cache hits 0.05x base input."
+      },
+      "batch": {
+        "supported": true,
+        "inputUsdPerMTok": "1",
+        "outputUsdPerMTok": "5",
+        "stacksWithCache": true,
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "notes": "Same stacking sentence as above."
+      },
+      "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checkedAt": "2026-12-19",
+      "notes": "'The best combination of speed and intelligence'. No long-context tier."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-haiku-5-5",
+      "displayName": "Claude Haiku 5.5",
+      "sizeClass": "small",
+      "inputUsdPerMTok": "0.10",
+      "outputUsdPerMTok": "0.50",
+      "cache": {
+        "supported": true,
+        "writeUsdPerMTok": "0.125",
+        "readUsdPerMTok": "0.01",
+        "minPrefixTokens": 512,
+        "sourceUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "notes": "Prices for prompts up to 100,000 tokens. Over 100K: input $0.50, 5m write $0.625, 1h write $1, hits $0.05, output $2.50. 1h write (<=100K) $0.20."
+      },
+      "batch": {
+        "supported": true,
+        "inputUsdPerMTok": "0.05",
+        "outputUsdPerMTok": "0.25",
+        "stacksWithCache": true,
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "notes": "<=100K prompt tier; >100K batch: $0.25 / $1.25."
+      },
+      "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checkedAt": "2026-12-19",
+      "notes": "Tiered: 'a request whose prompt is over 100,000 tokens pays higher prices' (prompt length includes cache reads/writes)."
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-opus-5-5",
+      "displayName": "Claude Opus 5.5",
+      "sizeClass": "flagship",
+      "inputUsdPerMTok": "4",
+      "outputUsdPerMTok": "20",
+      "cache": {
+        "supported": true,
+        "writeUsdPerMTok": "5",
+        "readUsdPerMTok": "0.20",
+        "minPrefixTokens": 512,
+        "sourceUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "notes": "5m write $5; 1h write $8. Cache hits 0.05x base input."
+      },
+      "batch": {
+        "supported": true,
+        "inputUsdPerMTok": "2",
+        "outputUsdPerMTok": "10",
+        "stacksWithCache": true,
+        "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "notes": "Same stacking sentence as above."
+      },
+      "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checkedAt": "2026-12-19",
+      "notes": "Extra popular model: docs say 'start with Claude Opus 5.5 for most workloads'. Sits between Fable (top) and Sonnet; labeled flagship-class here but could be treated as 'upper-mid'."
+    }
+  ]
+}
