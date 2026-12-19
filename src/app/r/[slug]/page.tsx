@@ -36,7 +36,7 @@ export default function ReportPage({ params }: PageProps<"/r/[slug]">) {
         fallback={
           <div
             aria-busy="true"
-            className="h-96 animate-pulse rounded-2xl border border-line bg-surface"
+            className="min-h-[150vh] animate-pulse rounded-2xl border border-line bg-surface"
           >
             <span className="sr-only">Loading report…</span>
           </div>

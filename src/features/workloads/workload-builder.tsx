@@ -110,13 +110,30 @@ export function WorkloadBuilder({
     return () => window.removeEventListener("storage", onStorage);
   }, [store]);
 
+  // Rendered on the server too, so it doesn't jump into place after hydration.
+  const intakePanel = (
+    <IntakePanel
+      enabled={intakeEnabled}
+      parse={parseIntake}
+      onProposed={(lines) => {
+        store?.dispatch({ type: "addProposed", lines });
+        setErrors({});
+        setSubmitted({ status: "idle" });
+      }}
+    />
+  );
+
   if (!draft || !store) {
     return (
-      <div
-        aria-busy="true"
-        className="h-96 animate-pulse rounded-2xl border border-line bg-surface"
-      >
-        <span className="sr-only">Loading your saved workload…</span>
+      <div className="flex flex-col gap-8">
+        {intakePanel}
+        {/* Roughly the height of one workload card, so the page doesn't shift when it loads. */}
+        <div
+          aria-busy="true"
+          className="h-[72rem] animate-pulse rounded-2xl border border-line bg-surface sm:h-[40rem]"
+        >
+          <span className="sr-only">Loading your saved workload…</span>
+        </div>
       </div>
     );
   }
@@ -201,15 +218,7 @@ export function WorkloadBuilder({
 
   return (
     <div className="flex flex-col gap-8">
-      <IntakePanel
-        enabled={intakeEnabled}
-        parse={parseIntake}
-        onProposed={(lines) => {
-          store.dispatch({ type: "addProposed", lines });
-          setErrors({});
-          setSubmitted({ status: "idle" });
-        }}
-      />
+      {intakePanel}
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
         {submitted.status === "invalid" && (
           <div
