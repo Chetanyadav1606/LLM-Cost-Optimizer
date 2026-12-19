@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+// Our CSP forbids eval; without this Zod probes `new Function` and the browser
+// reports a CSP violation (caught by Zod, but still flagged).
+z.config({ jitless: true });
+
 /**
  * Workload domain model.
  *
