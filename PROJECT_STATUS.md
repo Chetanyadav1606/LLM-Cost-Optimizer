@@ -391,7 +391,7 @@ Legend: **P0–P7** = phase. ☐ = not done. ☑ = done (deployed and tested). �
 
 - ◐ GTM.md (300–700 words): exact title + company stage; trigger moment + search query; specific communities/newsletters/Discords/X lists; first 100 users in 30 days, $0; Meterline-only channel; week-1 numbers — Day 3–5 (drafted with you; informed by interviews) _(pre-interview draft)_
 - ◐ UNIT_ECONOMICS.md (300–700 words): customer value (margin & contract assumptions); CAC per GTM channel; report→call→paying conversion needed; what must be true for $1M ARR in 18 mo; math shown — Day 4–5 _(pre-interview draft)_
-- ☐ CUSTOMER_CONVERSATIONS.md: 3 **real** conversations, 150–300 words each; name/initials, role, stage, monthly spend, 3+ quotes, most surprising thing, product change — **you**, guide/template in P1
+- ☐ CUSTOMER_CONVERSATIONS.md: 3 **real** conversations, 150–300 words each; name/initials, role, stage, monthly spend, 3+ quotes, most surprising thing, product change — **you**, guide/template in P1 _(template now has consent and spend-unknown fields; labelled simulated practice examples in docs/research/ are rehearsal only and do not count)_
 - ☑ LANDING_COPY.md: hero ≤10 words, sub ≤25 words, CTA, social proof (labeled mocked), FAQ ×5 incl. "Is my data stored?" & "How accurate is this?" — P1 draft → P5
 - ◐ METRICS.md (200–500 words): North Star + why; 3 input metrics; first instrumentation; change-direction threshold; not DAU — Day 5 _(draft; instrumentation planned)_
 

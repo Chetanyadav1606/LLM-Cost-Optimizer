@@ -1,115 +1,234 @@
 # Simulated interview examples (practice material)
 
-> **⚠ SIMULATED EXAMPLES — NOT CUSTOMER INTERVIEWS.**
-> Every participant, quote, dollar figure and reaction on this page is **invented for illustration**. None of it is evidence, none of it informed the product, and none of it may be cited in GTM.md, UNIT_ECONOMICS.md, METRICS.md or anywhere else. The real conversations go in [CUSTOMER_CONVERSATIONS.md](../../CUSTOMER_CONVERSATIONS.md).
+> **⚠ SIMULATED EXAMPLES — NOT CUSTOMER INTERVIEWS**
 >
-> **What this page is for:** rehearsing the interview guide before the real calls — showing what a useful answer sounds like, where to probe, and which of our assumptions an interview could break. The "product improvement" in each example is a **hypothesis to test**, not a change that was made.
+> Everything on this page is **fictional**: the participants, their companies, every dollar figure, every quote and every reaction. No conversation took place and nobody used TokenWise. This is not evidence and must not be cited in GTM.md, UNIT_ECONOMICS.md, METRICS.md or anywhere else.
+>
+> **Purpose:** rehearse the interview guide, practise follow-up questions, and list the assumptions that real interviews could disprove. Real interviews are recorded separately in [CUSTOMER_CONVERSATIONS.md](../../CUSTOMER_CONVERSATIONS.md).
 
-The three profiles were chosen to disagree with each other on purpose: one cares most about output quality, one about unpredictable spend, one about latency and engineering effort. Real interviews will be messier than this.
+How to read each example: **dialogue** is what the fictional participant "says". Everything after the dialogue (observations, objections, opportunities, assumptions) is the **interviewer's interpretation**, and it is labelled as such.
 
 ---
 
 ## Example A — AI/ML developer (SIMULATED)
 
-|                        |                                                                                                                                              |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Participant**        | "A.", fictional ML engineer                                                                                                                  |
-| **Role / stage**       | ML engineer at a fictional 40-person B2B analytics company (Series A)                                                                        |
-| **Monthly LLM spend**  | _Illustrative:_ ~$2,500/month                                                                                                                |
-| **Models / providers** | A frontier Anthropic model for report generation, an OpenAI mini-tier model for classification, an open-weight model on Groq for experiments |
+**Fictional profile:** "A.", ML engineer. Has been at the company about two years.
+**Illustrative company context:** a fictional B2B analytics company, roughly 40 people, Series A. Customers get an AI-written weekly report on their data.
+**Approximate monthly spend (hypothetical):** "somewhere around two and a half thousand, I'd have to check."
+**Current setup (illustrative):** a frontier Anthropic model writes the reports, an OpenAI mini-tier model tags incoming data, and an open-weight model on Groq is used for experiments only.
 
-**Q: How did you choose the model you use for report generation?**
-"Honestly? We ran maybe forty internal examples through three models and picked the one the PM liked best. It wasn't scientific. And we never went back once it worked."
+### Dialogue
 
-**Q: Have you tried moving any of it to cheaper models?**
-"Classification, yes — that was easy, it's a label, you can measure it. Reports, no. When a report is subtly wrong a customer screenshots it to their boss. A $2,000 bill is cheaper than that conversation."
+**Interviewer:** How did you end up on the model you use for the reports?
 
-**Q: TokenWise suggests a cheaper model for one of your workloads. Reaction?**
-"Benchmarks don't tell me anything about _my_ prompts. I'd want to paste in ten of my real inputs and see both outputs side by side. If I can't do that, the recommendation is a guess with a nice chart."
+**A:** Um, so, we did a bake-off. Last spring, I think. Took maybe forty real reports, ran them through three models, and the PM and I just read them. Picked the one we liked.
 
-**Illustrative quotes**
+**Interviewer:** How did you decide which you liked?
 
-> "It wasn't scientific. And we never went back once it worked."
-> "A $2,000 bill is cheaper than that conversation."
-> "The recommendation is a guess with a nice chart."
+**A:** Gut feel, mostly? We had a rough checklist, like does it get the numbers right, does it make stuff up about trends. But it wasn't scored or anything. Nobody's touched it since.
 
-- **Problems:** no eval set for generative tasks, so model changes feel risky; nobody owns revisiting old choices.
-- **Existing practice:** cheap model for classification; prompt trimming; no caching yet ("didn't know our prefix was long enough to matter").
-- **Trust in estimates:** low for quality claims, high for arithmetic. Trusts the maths, not the tiering.
-- **Most surprising (illustrative):** the cost of a wrong output is visible to the business, but the cost of a bloated bill isn't.
-- **Hypothesis to test:** add a "test with your own examples" step, or at least a downloadable side-by-side eval template, next to every model-switch recommendation.
+**Interviewer:** Have you tried a cheaper model for any of it?
+
+**A:** For the tagging, yeah, that was easy, because you can just measure accuracy against labels. For reports… we tried once. The cheaper one was fine on maybe eight out of ten. The other two said things like revenue "doubled" when it went up 30%. And that goes to a customer's exec, so.
+
+**Interviewer:** What happened then?
+
+**A:** We switched back the same week. Honestly, the bill isn't what keeps me up at night. A wrong number in a report is.
+
+**Interviewer:** Suppose a tool showed you your real prompts run through both models side by side. Would you use that?
+
+**A:** Maybe? I mean, I'd look at it. But I'd still need someone to read the outputs, and that's the expensive part, not running them. I'm not sure a tool fixes that. If it could flag numeric mismatches automatically, that's more interesting.
+
+**Interviewer:** And the cheaper-model recommendation itself?
+
+**A:** I'd probably ignore it for reports. For tagging I'd take it seriously.
+
+### Interviewer's observations (illustrative)
+
+- They have no repeatable way to evaluate generated reports; the original choice was made once and never revisited.
+- Cost is visible to engineering, but a quality failure is visible to customers. Those two risks don't weigh the same.
+- They answered differently for each workload, so "trust" isn't a single setting.
+
+**Existing practices:** a cheap model for the measurable task; a one-off manual comparison; no prompt caching ("didn't know if our prompts were long enough").
+
+**Concerns and objections:** benchmarks don't reflect their prompts; checking outputs takes human time; a cheaper model failed on numbers once before.
+
+**Potential product opportunity (hypothesis):** next to a model switch for generative tasks, offer a downloadable side-by-side evaluation checklist, or simply warn that the recommendation needs checking on real prompts. Automated numeric-accuracy checks may matter more than side-by-side viewing.
+
+**Assumptions a real interview must test:**
+
+- Do teams with quality-sensitive outputs reject cross-tier switches outright, or would they test them?
+- Is "needs human review" the real blocker, rather than a lack of tooling?
+- Does a split recommendation (accept for classification, reject for generation) match how real teams decide?
 
 ---
 
 ## Example B — Startup founder / CTO (SIMULATED)
 
-|                        |                                                                      |
-| ---------------------- | -------------------------------------------------------------------- |
-| **Participant**        | "B.", fictional technical co-founder                                 |
-| **Role / stage**       | CTO of a fictional 6-person pre-seed SaaS (customer-support copilot) |
-| **Monthly LLM spend**  | _Illustrative:_ ~$600/month, was ~$150 three months ago              |
-| **Models / providers** | One OpenAI flagship model for everything                             |
+**Fictional profile:** "B.", technical co-founder; the only full-time engineer for most of last year.
+**Illustrative company context:** a fictional pre-seed SaaS of about six people, building a customer-support copilot. Three paying customers.
+**Approximate monthly spend (hypothetical):** unsure. "Like, five or six hundred now? It was way lower in the summer."
+**Current setup (illustrative):** one OpenAI flagship model for everything. No gateway.
 
-**Q: Tell me about the last time the bill surprised you.**
-"A customer onboarded and imported two years of tickets. Our summarizer ran on all of it. The invoice came in at four times normal and I found out from my co-founder, who handles the card."
+### Dialogue
 
-**Q: What did you do?**
-"Added a hard cap in the dashboard and a Slack alert. Didn't change models — I don't have time to re-test prompts. I just wanted to stop being surprised."
+**Interviewer:** Tell me about the last time the bill surprised you.
 
-**Q: What do you think of TokenWise's savings number?**
-"The annual number is nice for a pitch deck, I guess. What I actually want is: what happens to my bill when I have ten customers instead of three? Savings are secondary to predictability right now."
+**B:** Oh, yeah. So we onboarded a new customer and they imported, I think, two years of old tickets. Our summarizer just… ran on all of it. Overnight.
 
-**Q: Would you take a call about committed capacity?**
-"Not at $600. Maybe never — I'm not committing to a year with anyone when I don't know what my product is in six months."
+**Interviewer:** How did you find out?
 
-**Illustrative quotes**
+**B:** My co-founder, she has the company card. She sent me a screenshot with like four question marks. It was a few times our normal month. I don't remember the exact number. It wasn't going to kill us, but it was annoying.
 
-> "I found out from my co-founder, who handles the card."
-> "I just wanted to stop being surprised."
-> "Savings are secondary to predictability right now."
+**Interviewer:** What did you do?
 
-- **Problems:** spend scales with a few large customers, not with user count; no per-customer cost attribution.
-- **Existing practice:** provider spend cap, alerting; no batching even though the backfill was not time-sensitive.
-- **Trust in estimates:** moderate — trusts it if the assumptions are visible, but the number doesn't drive a decision at this size.
-- **Most surprising (illustrative):** the pain is variance, not the average. The backfill job was a perfect batch candidate and they never considered it.
-- **Hypothesis to test:** a "what if traffic grows N×" slider on the results page, and calling out one-off backfills explicitly as batch candidates.
+**B:** Set a spending limit in the dashboard, and hooked up an alert to Slack. That took maybe twenty minutes. I didn't change models. I don't have time to re-test all the prompts.
+
+**Interviewer:** Did you think about running that import differently?
+
+**B:** Like how?
+
+**Interviewer:** Anything. Slower, cheaper, in the background?
+
+**B:** Hm. Not really. It just needed to be done by the next day. I guess it didn't need to be instant. I didn't think about it.
+
+**Interviewer:** If a tool showed you could save, say, a third of your bill, what would you do?
+
+**B:** At our size? Probably bookmark it. A third of six hundred bucks is real, but it's not my biggest problem. What I'd actually want to know is what this costs when we have twenty customers. Can I price my plans without losing money?
+
+**Interviewer:** Would you add a tool for that?
+
+**B:** Depends. I already log into like twelve dashboards. If it's one more login, probably not. If it's a spreadsheet I can look at once, sure.
+
+### Interviewer's observations (illustrative)
+
+- The trigger was a one-off spike from a single customer, not steady growth.
+- What they wanted was predictability for pricing plans, not a lower average bill.
+- The import job didn't need to be instant, but it didn't occur to them to batch it.
+- They aren't sure of their own monthly spend. An estimate tool that asks for exact numbers might lose users like this one.
+
+**Existing practices:** a spending limit, a Slack alert, no batching, no per-customer cost tracking.
+
+**Concerns and objections:** no time to re-test prompts; tired of adding dashboards; savings at their size aren't a priority.
+
+**Potential product opportunity (hypothesis):** a "what if usage grows ×N" view; flagging one-off imports and backfills as batch candidates; letting users enter ranges instead of exact numbers. The committed-capacity call is probably irrelevant at this stage.
+
+**Assumptions a real interview must test:**
+
+- Do early-stage founders care more about predictable cost than about savings?
+- Do people know their monthly spend well enough to fill in the form?
+- Would a founder at this stage ever book a Meterline call, or is this segment purely top-of-funnel?
 
 ---
 
 ## Example C — Backend engineer (SIMULATED)
 
-|                        |                                                                                          |
-| ---------------------- | ---------------------------------------------------------------------------------------- |
-| **Participant**        | "C.", fictional senior backend engineer                                                  |
-| **Role / stage**       | Platform team at a fictional 200-person e-commerce company (Series C)                    |
-| **Monthly LLM spend**  | _Illustrative:_ ~$9,000/month across three product teams                                 |
-| **Models / providers** | Mixed OpenAI and Anthropic via an internal gateway; one team on a mid-tier Mistral model |
+**Fictional profile:** "C.", senior backend engineer on a platform team.
+**Illustrative company context:** a fictional e-commerce company of around 200 people, Series C. Three product teams call LLMs.
+**Approximate monthly spend (hypothetical):** "Nine-ish thousand total? But it's split by team, I only see ours properly."
+**Current setup (illustrative):** OpenAI and Anthropic behind an internal gateway; one team uses a mid-tier Mistral model.
 
-**Q: What's already in place to control cost?**
-"We built a gateway last year — retries, rate limiting, per-team keys. Prompt caching we turned on for the search assistant and it cut that line noticeably. Routing we argued about for a month and then didn't ship."
+### Dialogue
 
-**Q: Why not?**
-"Every router adds a hop. The search assistant has a p95 budget and product will not give us 300 milliseconds for a classifier. Your tool assumes routing is free. It isn't."
+**Interviewer:** What's already in place to control cost?
 
-**Q: Would you trust TokenWise's numbers?**
-"I'd check two things: does it know caching only applies above a minimum prefix length, and does it double-count batch and cache discounts? If either is wrong I close the tab. If they're right, I'd use it to settle arguments with product."
+**C:** We built a gateway last year. Per-team API keys, retries, rate limits, usage logged to our metrics stack. And we turned on prompt caching for the search assistant. That helped on that one.
 
-**Illustrative quotes**
+**Interviewer:** Any idea how much?
 
-> "Routing we argued about for a month and then didn't ship."
-> "Your tool assumes routing is free. It isn't."
-> "I'd use it to settle arguments with product."
+**C:** Not off the top of my head. Noticeably. The system prompt is long and it's the same every time, so it was kind of a no-brainer.
 
-- **Problems:** cost is spread across teams with no single owner; latency constraints veto some savings levers.
-- **Existing practice:** gateway with per-team keys, prompt caching on one service, usage dashboards.
-- **Trust in estimates:** conditional — would audit the calculation trace before believing anything.
-- **Most surprising (illustrative):** the tool's best use might be internal persuasion, not personal discovery.
-- **Hypothesis to test:** a per-line latency-sensitivity flag that turns routing off or adds a latency warning, plus a prominent link to the calculation trace for skeptical engineers.
+**Interviewer:** What about routing simple requests to a smaller model?
+
+**C:** We argued about it for about a month. Didn't ship it.
+
+**Interviewer:** Why not?
+
+**C:** Latency. The search assistant has a p95 budget, and adding a classifier in front adds a hop. Even if it's fast, it's another thing that can time out. And when it routes wrong, someone has to debug why. Product wasn't willing to trade that for the savings.
+
+**Interviewer:** What about batch?
+
+**C:** For nightly stuff, maybe. Catalog enrichment. But that team's on Mistral, and I'm honestly not sure what batch looks like there.
+
+**Interviewer:** If a tool estimated your savings, what would you check first?
+
+**C:** Two things. Does it know caching only kicks in above some minimum prompt length? Lots of tools get that wrong. And does it stack batch and cache discounts when the provider doesn't allow that? If either is wrong I'd stop trusting the rest.
+
+**Interviewer:** And if both are right?
+
+**C:** Then… maybe I'd use it to argue with product. Something with a calculation I can show them. I wouldn't use it to make the decision, but to explain one.
+
+### Interviewer's observations (illustrative)
+
+- Latency and the risk of something breaking override cost for anything in front of users.
+- They judge the tool by how it handles edge cases, not by the headline number.
+- Cost is split across teams and nobody owns the total.
+- They see the tool's value as a way to explain decisions internally, not to make them.
+
+**Existing practices:** a gateway with per-team keys, prompt caching on one service, usage dashboards; routing tried and abandoned.
+
+**Concerns and objections:** routing adds latency and new ways to fail; unclear batch support on some providers; distrust of savings arithmetic that ignores provider rules.
+
+**Potential product opportunity (hypothesis):** a per-workload "latency-sensitive" flag that disables or warns on routing; a prominent link to the line-by-line calculation trace; showing explicitly when discounts are _not_ stacked and why.
+
+**Assumptions a real interview must test:**
+
+- Do engineering teams reject routing because of latency, or for other reasons?
+- Would a calculation trace actually change whether an engineer trusts the numbers?
+- Is "evidence for internal arguments" a real use case, or a polite way of saying "not for me"?
 
 ---
 
-## How to use this before the real calls
+## Synthesis of the simulated examples (not findings)
 
-1. Notice the follow-ups that produced the best answers: "What did you do?", "Why not?". Ask about **past behaviour**, not hypotheticals.
-2. Every example contains a challenge to an assumption TokenWise makes (benchmarks transfer, savings beat predictability, routing is free). Listen for whether real people raise the same ones, or different ones.
-3. Don't expect real participants to say anything like this. If real answers contradict these examples, the real answers win.
+> These are **questions to investigate**, drawn from fictional examples. They are not findings, validated insights, customer evidence or confirmed demand.
+
+### Where the three fictional profiles disagree
+
+| Topic                   | A (ML developer)                     | B (founder)              | C (backend engineer)                     |
+| ----------------------- | ------------------------------------ | ------------------------ | ---------------------------------------- |
+| What matters most       | Output quality                       | Predictable spend        | Latency and reliability                  |
+| Reaction to the savings | Accepts for tagging, not for reports | Nice, but not a priority | Only after checking the maths            |
+| Willingness to switch   | Low for generative tasks             | Low (no time to re-test) | Medium for background jobs, low for live |
+| Value of the tool       | Unclear                              | Planning for growth      | Evidence for internal decisions          |
+
+### Common problems worth investigating
+
+- Model choices made once and never revisited.
+- No one person owns the LLM bill (a co-founder holds the card; teams split spend).
+- People not knowing their own monthly spend precisely.
+- Background jobs that don't need instant results still run at full price.
+
+### Product assumptions that could be disproved
+
+1. That people will trust a cheaper model because it scores well on public benchmarks.
+2. That savings are the main motivation, rather than predictability, quality or latency.
+3. That routing is a low-cost lever; for live, user-facing traffic it may be the most resisted.
+4. That users can supply accurate token and request numbers.
+5. That a high savings number leads to a Meterline call.
+
+### Questions to prioritize in real conversations
+
+1. "Walk me through the last time you changed the model behind a feature. What made you do it, and what did you check?"
+2. "Do you know roughly what you spent last month? Where would you look?"
+3. "Tell me about the last time the bill surprised you. What did you change afterwards?"
+4. "Is there anything you run that doesn't need an instant answer?"
+5. "What would make you not believe a savings estimate?"
+
+### Features that are hypotheses only
+
+All of these are untested ideas. None should be built on the strength of this page alone:
+
+- Side-by-side evaluation with your own prompts.
+- A "what if usage grows ×N" scenario.
+- Range inputs for users who don't know their exact numbers.
+- A "latency-sensitive" flag that changes routing advice.
+- More prominent calculation traces and discount-stacking explanations.
+
+---
+
+## Practice tips
+
+- Ask about **what people did**, not what they would do. The most useful follow-ups above were "What did you do?", "How did you find out?" and "Why not?"
+- Let silences happen. Don't fill them with a pitch.
+- If a real participant contradicts these examples, the real participant wins. These examples are meant to be wrong in places.

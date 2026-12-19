@@ -21,33 +21,40 @@ For rehearsal only, there are three clearly labelled **simulated** practice inte
 
 ## Template (copy once per conversation, 150–300 words each)
 
+Fill this in only from a conversation that actually happened. Leave a field blank or write "not discussed" rather than guess.
+
 ```markdown
 ## Conversation N — <name or initials>, <date>
 
+- **Consent:** <agreed to notes / agreed to quotes / name or initials only / anonymous>
 - **Role:**
 - **Company stage:**
-- **Approx. monthly LLM spend:**
-- **Models / providers used:**
+- **LLM usage and providers:** <what they build, which models, rough request volume>
+- **Approx. monthly LLM spend:** <figure they gave, or "participant doesn't know">
 
-**Direct quotes**
+**Direct quotes** (word for word, only if actually written down or recorded)
 
 > "…"
 > "…"
 > "…"
+
+**Existing cost-control practices:**
+
+**Problems and objections:**
 
 **Most surprising thing they said:**
 
-**What it changed in the product:**
+**Product change considered (and whether it was made):**
 ```
 
 ## Conversation 1
 
-_Pending._
+_Pending: not yet conducted._
 
 ## Conversation 2
 
-_Pending._
+_Pending: not yet conducted._
 
 ## Conversation 3
 
-_Pending._
+_Pending: not yet conducted._
