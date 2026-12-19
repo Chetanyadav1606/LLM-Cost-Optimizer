@@ -114,6 +114,20 @@ export function LineEditor({
         </div>
       </div>
 
+      {line.aiNotes && line.aiNotes.length > 0 && (
+        <div className="mt-4 rounded-lg border border-inferred/20 bg-inferred-soft px-4 py-3 text-sm text-ink">
+          <p className="font-semibold text-inferred">What the AI assumed</p>
+          <ul className="mt-1 list-disc pl-5 text-ink-muted">
+            {line.aiNotes.map((note, i) => (
+              <li key={i}>{note}</li>
+            ))}
+          </ul>
+          <p className="mt-1 text-xs text-ink-subtle">
+            Fields marked &ldquo;AI estimate&rdquo; were guessed. Check them before calculating.
+          </p>
+        </div>
+      )}
+
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <Field
           id={fid("label")}

@@ -7,6 +7,7 @@ import type { WorkloadAnalysis } from "@/lib/cost-engine";
 import { LIMITS, type WorkloadLine } from "@/lib/domain/workload";
 import { createInitialDraft, validateDraftLine, type DraftField, type LineErrors } from "./draft";
 import { createDraftStore, DRAFT_STORAGE_KEY, type DraftStore } from "./draft-store";
+import { IntakePanel, parseIntakeViaApi, type ParseIntakeFn } from "./intake-panel";
 import { LineEditor } from "./line-editor";
 
 const newId = () => crypto.randomUUID();
@@ -49,9 +50,13 @@ const nullSnapshot = () => null;
 export function WorkloadBuilder({
   catalog,
   analyze = analyzeViaApi,
+  intakeEnabled = false,
+  parseIntake = parseIntakeViaApi,
 }: {
   catalog: CatalogSummary;
   analyze?: AnalyzeFn;
+  intakeEnabled?: boolean;
+  parseIntake?: ParseIntakeFn;
 }) {
   // The store only exists in the browser: the server can't read the saved draft,
   // and prerendering must not generate random ids. During server render and
@@ -150,83 +155,96 @@ export function WorkloadBuilder({
   const atLimit = draft.lines.length >= LIMITS.maxLines;
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
-      {submitted.status === "invalid" && (
-        <div
-          role="alert"
-          className="rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger"
-        >
-          {submitted.count === 1 ? "One workload needs" : `${submitted.count} workloads need`}{" "}
-          attention. Fix the highlighted fields and try again.
-        </div>
-      )}
-
-      {draft.lines.map((line, index) => (
-        <LineEditor
-          key={line.id}
-          line={line}
-          index={index}
-          catalog={catalog}
-          errors={errors[line.id]}
-          canRemove={draft.lines.length > 1}
-          canDuplicate={!atLimit}
-          onChange={(field, value) => handleChange(line.id, field, value)}
-          onDuplicate={() => store.dispatch({ type: "duplicate", id: line.id, newId: newId() })}
-          onRemove={() => store.dispatch({ type: "remove", id: line.id })}
-        />
-      ))}
-
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-col gap-1">
-          <button
-            type="button"
-            onClick={() => store.dispatch({ type: "add", id: newId() })}
-            disabled={atLimit}
-            className="min-h-11 rounded-lg border border-dashed border-line-strong bg-surface px-5 text-sm font-semibold hover:border-ink-subtle disabled:opacity-50"
+    <div className="flex flex-col gap-8">
+      <IntakePanel
+        enabled={intakeEnabled}
+        parse={parseIntake}
+        onProposed={(lines) => {
+          store.dispatch({ type: "addProposed", lines });
+          setErrors({});
+          setSubmitted({ status: "idle" });
+        }}
+      />
+      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+        {submitted.status === "invalid" && (
+          <div
+            role="alert"
+            className="rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger"
           >
-            + Add another workload
-          </button>
-          {atLimit && (
-            <p className="text-xs text-ink-subtle">Up to {LIMITS.maxLines} workloads per report.</p>
-          )}
+            {submitted.count === 1 ? "One workload needs" : `${submitted.count} workloads need`}{" "}
+            attention. Fix the highlighted fields and try again.
+          </div>
+        )}
+
+        {draft.lines.map((line, index) => (
+          <LineEditor
+            key={line.id}
+            line={line}
+            index={index}
+            catalog={catalog}
+            errors={errors[line.id]}
+            canRemove={draft.lines.length > 1}
+            canDuplicate={!atLimit}
+            onChange={(field, value) => handleChange(line.id, field, value)}
+            onDuplicate={() => store.dispatch({ type: "duplicate", id: line.id, newId: newId() })}
+            onRemove={() => store.dispatch({ type: "remove", id: line.id })}
+          />
+        ))}
+
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-1">
+            <button
+              type="button"
+              onClick={() => store.dispatch({ type: "add", id: newId() })}
+              disabled={atLimit}
+              className="min-h-11 rounded-lg border border-dashed border-line-strong bg-surface px-5 text-sm font-semibold hover:border-ink-subtle disabled:opacity-50"
+            >
+              + Add another workload
+            </button>
+            {atLimit && (
+              <p className="text-xs text-ink-subtle">
+                Up to {LIMITS.maxLines} workloads per report.
+              </p>
+            )}
+          </div>
+          <div className="flex flex-col-reverse gap-3 sm:flex-row">
+            <button
+              type="button"
+              onClick={handleReset}
+              className="min-h-11 rounded-lg px-5 text-sm font-medium text-ink-muted hover:text-ink"
+            >
+              Start over
+            </button>
+            <button
+              type="submit"
+              disabled={submitted.status === "loading"}
+              className="min-h-11 rounded-lg bg-ink px-6 text-sm font-semibold text-white shadow-sm hover:bg-ink/90 disabled:opacity-60"
+            >
+              {submitted.status === "loading" ? "Calculating…" : "Calculate savings"}
+            </button>
+          </div>
         </div>
-        <div className="flex flex-col-reverse gap-3 sm:flex-row">
-          <button
-            type="button"
-            onClick={handleReset}
-            className="min-h-11 rounded-lg px-5 text-sm font-medium text-ink-muted hover:text-ink"
+
+        <p className="text-xs text-ink-subtle">
+          Your draft is saved in this browser only, so it survives a reload.
+        </p>
+
+        {submitted.status === "error" && (
+          <div
+            role="alert"
+            className="rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger"
           >
-            Start over
-          </button>
-          <button
-            type="submit"
-            disabled={submitted.status === "loading"}
-            className="min-h-11 rounded-lg bg-ink px-6 text-sm font-semibold text-white shadow-sm hover:bg-ink/90 disabled:opacity-60"
-          >
-            {submitted.status === "loading" ? "Calculating…" : "Calculate savings"}
-          </button>
-        </div>
-      </div>
+            We couldn&apos;t calculate your estimate: {submitted.message} Your inputs are saved;
+            please try again.
+          </div>
+        )}
 
-      <p className="text-xs text-ink-subtle">
-        Your draft is saved in this browser only, so it survives a reload.
-      </p>
-
-      {submitted.status === "error" && (
-        <div
-          role="alert"
-          className="rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger"
-        >
-          We couldn&apos;t calculate your estimate: {submitted.message} Your inputs are saved;
-          please try again.
-        </div>
-      )}
-
-      {submitted.status === "done" && (
-        <div ref={resultsRef} tabIndex={-1} className="mt-4 outline-none">
-          <ResultsSummary analysis={submitted.analysis} />
-        </div>
-      )}
-    </form>
+        {submitted.status === "done" && (
+          <div ref={resultsRef} tabIndex={-1} className="mt-4 outline-none">
+            <ResultsSummary analysis={submitted.analysis} />
+          </div>
+        )}
+      </form>
+    </div>
   );
 }

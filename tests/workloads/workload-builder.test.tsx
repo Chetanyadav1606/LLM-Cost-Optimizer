@@ -91,4 +91,79 @@ describe("WorkloadBuilder", () => {
       true,
     );
   });
+
+  it("fills the form from plain English for review, without calculating", async () => {
+    const user = userEvent.setup();
+    const analyze = vi.fn(realEngine);
+    const parseIntake = vi.fn(async () => ({
+      ok: true as const,
+      unmatched: "",
+      lines: [
+        {
+          id: "ai-1",
+          label: "Support bot",
+          providerId: "alpha",
+          modelId: "alpha-big",
+          requestsPerMonth: "600000",
+          inputTokensPerRequest: "3500",
+          outputTokensPerRequest: "",
+          taskType: "chat" as const,
+          qualityRequirement: "good_enough" as const,
+          repeatedPrefixPercent: "85",
+          batchEligiblePercent: "0",
+          fieldOrigins: {
+            requestsPerMonth: "user" as const,
+            inputTokensPerRequest: "inferred" as const,
+          },
+          aiNotes: ["Assumed a 500-token user message."],
+        },
+      ],
+    }));
+    render(
+      <WorkloadBuilder
+        catalog={catalog}
+        analyze={analyze}
+        intakeEnabled
+        parseIntake={parseIntake}
+      />,
+    );
+    await user.type(
+      await screen.findByLabelText("Workload description"),
+      "Support bot on Alpha Big, 20k chats a day",
+    );
+    await user.click(screen.getByRole("button", { name: "Fill in the form for me" }));
+
+    expect(await screen.findByText(/Added 1 workload below/)).toBeTruthy();
+    // The untouched blank line was replaced by the proposal.
+    expect(screen.getAllByLabelText("Requests per month")).toHaveLength(1);
+    expect(screen.getByLabelText("Requests per month")).toHaveProperty("value", "600000");
+    expect(screen.getByText("Assumed a 500-token user message.")).toBeTruthy();
+    expect(screen.getAllByText("AI estimate").length).toBeGreaterThan(0);
+    expect(analyze).not.toHaveBeenCalled();
+
+    // A missing value blocks calculation until the user supplies it.
+    await user.click(screen.getByRole("button", { name: "Calculate savings" }));
+    expect(analyze).not.toHaveBeenCalled();
+    await user.type(screen.getByLabelText("Avg. output tokens"), "200");
+    await user.click(screen.getByRole("button", { name: "Calculate savings" }));
+    expect(analyze).toHaveBeenCalledOnce();
+  });
+
+  it("shows the AI failure message and keeps the manual form usable", async () => {
+    const user = userEvent.setup();
+    const parseIntake = vi.fn(async () => ({
+      ok: false as const,
+      message: "The AI reader has reached today's free usage limit.",
+    }));
+    render(<WorkloadBuilder catalog={catalog} intakeEnabled parseIntake={parseIntake} />);
+    await user.type(
+      await screen.findByLabelText("Workload description"),
+      "We use a chatbot a lot every day",
+    );
+    await user.click(screen.getByRole("button", { name: "Fill in the form for me" }));
+
+    expect((await screen.findByRole("alert")).textContent).toMatch(/free usage limit/);
+    expect(screen.getByLabelText("Provider")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Calculate savings" })).toBeTruthy();
+  });
 });

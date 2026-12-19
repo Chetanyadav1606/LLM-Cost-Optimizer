@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import { WorkloadBuilder } from "@/features/workloads/workload-builder";
 import { catalog, toCatalogSummary } from "@/lib/catalog";
+import { isIntakeAvailable } from "@/server/intake/availability";
 
 export const metadata: Metadata = {
   title: "Analyze your LLM spend",
@@ -28,7 +29,7 @@ export default function AnalyzePage() {
         </p>
       </div>
       <div className="mt-8 max-w-4xl">
-        <WorkloadBuilder catalog={summary} />
+        <WorkloadBuilder catalog={summary} intakeEnabled={isIntakeAvailable()} />
       </div>
     </Container>
   );

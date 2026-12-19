@@ -30,6 +30,8 @@ export const DraftLineSchema = z.object({
   repeatedPrefixPercent: z.string().max(8),
   batchEligiblePercent: z.string().max(8),
   fieldOrigins: z.partialRecord(z.enum(ORIGIN_TRACKED_FIELDS), FieldOriginSchema).optional(),
+  /** Short notes from the AI reader about what it assumed for this line. */
+  aiNotes: z.array(z.string().max(300)).max(10).optional(),
 });
 export type DraftLine = z.infer<typeof DraftLineSchema>;
 
@@ -71,7 +73,20 @@ export type DraftAction =
   | { type: "update"; id: string; field: DraftField; value: string }
   | { type: "duplicate"; id: string; newId: string }
   | { type: "remove"; id: string }
-  | { type: "replace"; draft: Draft };
+  | { type: "replace"; draft: Draft }
+  | { type: "addProposed"; lines: DraftLine[] };
+
+/** A line the user hasn't touched yet (defaults only). */
+export function isBlankLine(l: DraftLine): boolean {
+  return (
+    !l.label.trim() &&
+    !l.providerId &&
+    !l.modelId &&
+    !l.requestsPerMonth.trim() &&
+    !l.inputTokensPerRequest.trim() &&
+    !l.outputTokensPerRequest.trim()
+  );
+}
 
 function isOriginTracked(field: DraftField): field is OriginTrackedField {
   return (ORIGIN_TRACKED_FIELDS as readonly string[]).includes(field);
@@ -120,6 +135,12 @@ export function draftReducer(draft: Draft, action: DraftAction): Draft {
       return { ...draft, lines: draft.lines.filter((l) => l.id !== action.id) };
     case "replace":
       return action.draft;
+    case "addProposed": {
+      // Keep lines the user has started; drop untouched blank ones.
+      const kept = draft.lines.filter((l) => !isBlankLine(l));
+      const lines = [...kept, ...action.lines].slice(0, LIMITS.maxLines);
+      return lines.length ? { ...draft, lines } : draft;
+    }
   }
 }
 
