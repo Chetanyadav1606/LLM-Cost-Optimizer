@@ -22,7 +22,7 @@
 ## FAQ
 
 1. **Is my data stored?**
-   Not unless you choose to save a report. Your draft stays in your browser. A saved report stores the workload numbers and results; your email is private and never appears on the public share page.
+   Not unless you choose to save a report. Your draft stays in your browser. A saved report stores the workload numbers and results; your email is private and never appears on the public share page. For abuse limits we keep a salted hash of your IP address, never the address itself.
 2. **How accurate is this?**
    The maths is exact for the inputs you give it, using providers' published list prices, each with a source link and the date we checked it. Your real bill depends on how good your token estimates are, and cheaper models are matched by quality tier, not guaranteed to give identical output.
 3. **Do you use AI to calculate my savings?**
